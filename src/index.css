@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Colores Primarios */
+  --color-salvia: #7A8A6E;
+  --color-salvia-50: #f4f6f2;
+  --color-salvia-100: #e5e9e1;
+  --color-salvia-200: #c8d1c0;
+  --color-salvia-300: #a5b299;
+  --color-salvia-400: #7A8A6E;
+  --color-salvia-500: #6a7a5e;
+  --color-salvia-600: #566348;
+  --color-salvia-700: #434d38;
+  --color-salvia-800: #37402f;
+  --color-salvia-900: #2d3528;
+
+  --color-bosque: #1F3A2B;
+  --color-bosque-50: #eef5f1;
+  --color-bosque-100: #d4e5db;
+  --color-bosque-200: #a8ccb7;
+  --color-bosque-300: #72a88a;
+  --color-bosque-400: #4a7d61;
+  --color-bosque-500: #305a43;
+  --color-bosque-600: #1F3A2B;
+  --color-bosque-700: #1a3025;
+  --color-bosque-800: #14251d;
+  --color-bosque-900: #0e1a14;
+
+  /* Colores Neutros */
+  --color-crema: #F5EFE0;
+  --color-crema-50: #fdfcf9;
+  --color-crema-100: #F5EFE0;
+  --color-crema-200: #ece3cf;
+  --color-crema-300: #ddd2b8;
+
+  --color-hueso: #D7CDB6;
+  --color-piedra: #8A8478;
+  --color-tinta: #2A2622;
+
+  /* Colores Acento */
+  --color-terracota: #BB542B;
+  --color-terracota-50: #fdf2ee;
+  --color-terracota-100: #f9ddd3;
+  --color-terracota-200: #e8a68a;
+  --color-terracota-400: #BB542B;
+  --color-terracota-600: #943f20;
+
+  --color-ocre: #C89A4A;
+  --color-ocre-50: #fdf8ee;
+  --color-ocre-100: #f5e9cc;
+  --color-ocre-200: #e8d19a;
+  --color-ocre-400: #C89A4A;
+  --color-ocre-600: #9a7435;
+
+  /* Fonts */
+  --font-sans: 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-crema);
+  color: var(--color-tinta);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-crema);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-hueso);
+  border-radius: 3px;
+}

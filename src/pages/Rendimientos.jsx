@@ -1,0 +1,233 @@
+import { useState, useMemo } from 'react'
+import {
+  AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
+} from 'recharts'
+import { TrendingUp, TrendingDown } from 'lucide-react'
+import { mockHistory, mockPositions } from '../lib/mockData'
+import { formatCurrency, formatPercent } from '../lib/utils'
+
+const PERIODS = [
+  { key: '7d', label: '7D', days: 7 },
+  { key: '30d', label: '1M', days: 30 },
+  { key: '90d', label: '3M', days: 90 },
+  { key: '180d', label: '6M', days: 180 },
+  { key: 'ytd', label: 'YTD', days: null },
+  { key: 'all', label: 'Todo', days: null },
+]
+
+export default function Rendimientos() {
+  const [period, setPeriod] = useState('30d')
+  const [currency, setCurrency] = useState('usd')
+
+  const filteredHistory = useMemo(() => {
+    const sel = PERIODS.find(p => p.key === period)
+    if (period === 'all') return mockHistory
+    if (period === 'ytd') {
+      const yearStart = new Date().getFullYear() + '-01-01'
+      return mockHistory.filter(h => h.fecha >= yearStart)
+    }
+    return mockHistory.slice(-(sel?.days || 30))
+  }, [period])
+
+  const chartData = useMemo(() => {
+    return filteredHistory.map(h => ({
+      fecha: h.fecha.slice(5),
+      valor: currency === 'usd' ? h.valor_total_usd : h.valor_total_ars,
+    }))
+  }, [filteredHistory, currency])
+
+  const rendimiento = useMemo(() => {
+    if (filteredHistory.length < 2) return { pct: 0, abs: 0 }
+    const first = currency === 'usd' ? filteredHistory[0].valor_total_usd : filteredHistory[0].valor_total_ars
+    const last = currency === 'usd'
+      ? filteredHistory[filteredHistory.length - 1].valor_total_usd
+      : filteredHistory[filteredHistory.length - 1].valor_total_ars
+    return {
+      pct: ((last - first) / first) * 100,
+      abs: last - first,
+    }
+  }, [filteredHistory, currency])
+
+  const isPositive = rendimiento.pct >= 0
+
+  // Rendimiento por especie (simulado a partir de precio compra vs actual)
+  const especieRendimientos = useMemo(() => {
+    return mockPositions
+      .filter(p => p.precio_compra && p.precio_compra > 0)
+      .map(p => ({
+        ...p,
+        rendimiento_pct: ((p.precio_actual - p.precio_compra) / p.precio_compra) * 100,
+        ganancia: (p.precio_actual - p.precio_compra) * p.cantidad,
+      }))
+      .sort((a, b) => b.rendimiento_pct - a.rendimiento_pct)
+  }, [])
+
+  return (
+    <div>
+      <div className="mb-6">
+        <h1 className="text-3xl font-semibold text-bosque tracking-tight">Rendimientos</h1>
+        <p className="text-piedra text-sm mt-1">Evolucion y performance de tu cartera</p>
+      </div>
+
+      {/* Period selector + currency toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div className="flex gap-1.5">
+          {PERIODS.map(p => (
+            <button
+              key={p.key}
+              onClick={() => setPeriod(p.key)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                period === p.key
+                  ? 'bg-bosque text-crema'
+                  : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
+              }`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex gap-1.5">
+          <button
+            onClick={() => setCurrency('ars')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
+              currency === 'ars'
+                ? 'bg-bosque text-crema'
+                : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
+            }`}
+          >
+            ARS
+          </button>
+          <button
+            onClick={() => setCurrency('usd')}
+            className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
+              currency === 'usd'
+                ? 'bg-bosque text-crema'
+                : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
+            }`}
+          >
+            USD
+          </button>
+        </div>
+      </div>
+
+      {/* Rendimiento summary */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50">
+          <span className="text-[10px] tracking-[0.22em] uppercase text-piedra font-mono">
+            Rendimiento del periodo
+          </span>
+          <div className="flex items-center gap-3 mt-2">
+            {isPositive ? (
+              <TrendingUp size={28} className="text-salvia-600" />
+            ) : (
+              <TrendingDown size={28} className="text-terracota" />
+            )}
+            <span className={`text-4xl font-mono font-semibold tracking-tight ${
+              isPositive ? 'text-salvia-600' : 'text-terracota'
+            }`}>
+              {formatPercent(rendimiento.pct)}
+            </span>
+          </div>
+        </div>
+        <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50">
+          <span className="text-[10px] tracking-[0.22em] uppercase text-piedra font-mono">
+            Ganancia / Perdida
+          </span>
+          <p className={`text-4xl font-mono font-semibold tracking-tight mt-2 ${
+            isPositive ? 'text-salvia-600' : 'text-terracota'
+          }`}>
+            {formatCurrency(rendimiento.abs, currency === 'usd' ? 'USD' : 'ARS')}
+          </p>
+        </div>
+      </div>
+
+      {/* Chart */}
+      <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50 mb-8">
+        <h2 className="text-lg font-semibold text-bosque mb-1">Evolucion del valor</h2>
+        <p className="text-xs text-piedra font-mono tracking-wider uppercase mb-4">
+          {currency.toUpperCase()} · {PERIODS.find(p => p.key === period)?.label}
+        </p>
+        <ResponsiveContainer width="100%" height={340}>
+          <AreaChart data={chartData}>
+            <defs>
+              <linearGradient id="gradientRend" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor={isPositive ? '#7A8A6E' : '#BB542B'} stopOpacity={0.25} />
+                <stop offset="95%" stopColor={isPositive ? '#7A8A6E' : '#BB542B'} stopOpacity={0} />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="#D7CDB6" strokeOpacity={0.5} />
+            <XAxis
+              dataKey="fecha"
+              axisLine={false}
+              tickLine={false}
+              tick={{ fontSize: 11, fill: '#8A8478', fontFamily: 'IBM Plex Mono' }}
+              interval="preserveStartEnd"
+            />
+            <YAxis
+              axisLine={false}
+              tickLine={false}
+              tick={{ fontSize: 11, fill: '#8A8478', fontFamily: 'IBM Plex Mono' }}
+              tickFormatter={v =>
+                currency === 'usd'
+                  ? `$${(v / 1000).toFixed(0)}k`
+                  : `$${(v / 1000000).toFixed(1)}M`
+              }
+              width={60}
+            />
+            <Tooltip
+              contentStyle={{
+                background: '#1F3A2B',
+                border: 'none',
+                borderRadius: 12,
+                color: '#F5EFE0',
+                fontFamily: 'IBM Plex Mono',
+                fontSize: 13,
+              }}
+              formatter={(value) => [
+                formatCurrency(value, currency === 'usd' ? 'USD' : 'ARS'),
+                'Valor',
+              ]}
+            />
+            <Area
+              type="monotone"
+              dataKey="valor"
+              stroke={isPositive ? '#1F3A2B' : '#BB542B'}
+              strokeWidth={2}
+              fill="url(#gradientRend)"
+            />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+
+      {/* Rendimiento por especie */}
+      <div className="bg-white/60 rounded-2xl border border-hueso/50 overflow-hidden">
+        <div className="px-6 py-4 border-b border-hueso/30">
+          <h2 className="text-lg font-semibold text-bosque">Rendimiento por especie</h2>
+          <p className="text-xs text-piedra mt-0.5">Variacion desde precio de compra</p>
+        </div>
+        <div className="divide-y divide-hueso/20">
+          {especieRendimientos.map(esp => (
+            <div key={esp.id} className="flex items-center justify-between px-6 py-3.5 hover:bg-salvia-50/40 transition-colors">
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-tinta">{esp.especie}</p>
+                <p className="text-xs text-piedra font-mono">{esp.ticker} · {esp.moneda}</p>
+              </div>
+              <div className="text-right ml-4">
+                <p className={`text-sm font-mono font-semibold ${
+                  esp.rendimiento_pct >= 0 ? 'text-salvia-600' : 'text-terracota'
+                }`}>
+                  {formatPercent(esp.rendimiento_pct)}
+                </p>
+                <p className={`text-xs font-mono ${
+                  esp.ganancia >= 0 ? 'text-salvia-500' : 'text-terracota/80'
+                }`}>
+                  {formatCurrency(esp.ganancia, esp.moneda)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
