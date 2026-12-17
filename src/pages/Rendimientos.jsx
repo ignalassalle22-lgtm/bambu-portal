@@ -64,13 +64,13 @@ export default function Rendimientos() {
 
   return (
     <div>
-      <div className="mb-8">
+      <div style={{ marginBottom: 32 }}>
         <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Rendimientos</h1>
         <p className="text-piedra text-sm mt-1">Evolucion y performance de tu cartera</p>
       </div>
 
       {/* Period selector + currency toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-4" style={{ marginBottom: 32 }}>
         <div className="flex gap-1.5">
           {PERIODS.map(p => (
             <button
@@ -111,7 +111,7 @@ export default function Rendimientos() {
       </div>
 
       {/* Rendimiento summary */}
-      <div className="grid grid-cols-2 gap-3 mb-8">
+      <div className="grid grid-cols-2 gap-3" style={{ marginBottom: 32 }}>
         <div className="bg-white/60 rounded-2xl p-4 sm:p-5 border border-hueso/50 overflow-hidden">
           <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-piedra font-mono">
             Rendimiento
@@ -142,7 +142,7 @@ export default function Rendimientos() {
       </div>
 
       {/* Chart */}
-      <div className="bg-white/60 rounded-2xl p-4 sm:p-6 border border-hueso/50 mb-8">
+      <div className="bg-white/60 rounded-2xl p-4 sm:p-6 border border-hueso/50" style={{ marginBottom: 32 }}>
         <h2 className="text-base sm:text-lg font-semibold text-bosque mb-1">Evolucion del valor</h2>
         <p className="text-[10px] text-piedra font-mono tracking-wider uppercase mb-4">
           {currency.toUpperCase()} · {PERIODS.find(p => p.key === period)?.label}

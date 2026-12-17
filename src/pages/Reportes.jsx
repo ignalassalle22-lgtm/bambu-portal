@@ -20,7 +20,7 @@ export default function Reportes() {
 
   return (
     <div>
-      <div className="mb-8">
+      <div style={{ marginBottom: 32 }}>
         <h1 className="text-3xl font-semibold text-bosque tracking-tight">Reportes</h1>
         <p className="text-piedra text-sm mt-1">Reportes semanales y mensuales de tu cartera</p>
       </div>
@@ -30,7 +30,7 @@ export default function Reportes() {
         const monthName = new Date(parseInt(year), parseInt(m) - 1).toLocaleString('es-AR', { month: 'long' })
 
         return (
-          <div key={month} className="mb-8">
+          <div key={month} style={{ marginBottom: 32 }}>
             <h2 className="text-[10px] tracking-[0.22em] uppercase text-piedra font-mono mb-3 px-1 capitalize">
               {monthName} {year}
             </h2>
