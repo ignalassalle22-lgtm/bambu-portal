@@ -1,7 +1,7 @@
 const SHEETS = {
   cuentas: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR3D4E84M0b2MiY2i0_mhYd3D7gz8b2zLKKjKS9kSSm2D7UwembpLNWzRZgZIPK78TrGwbAhJegF34-/pub?gid=0&single=true&output=csv',
-  cocos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR3D4E84M0b2MiY2i0_mhYd3D7gz8b2zLKKjKS9kSSm2D7UwembpLNWzRZgZIPK78TrGwbAhJegF34-/pub?gid=1230617503&single=true&output=csv',
-  balanz: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR3D4E84M0b2MiY2i0_mhYd3D7gz8b2zLKKjKS9kSSm2D7UwembpLNWzRZgZIPK78TrGwbAhJegF34-/pub?gid=579141368&single=true&output=csv',
+  cocos: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR3D4E84M0b2MiY2i0_mhYd3D7gz8b2zLKKjKS9kSSm2D7UwembpLNWzRZgZIPK78TrGwbAhJegF34-/pub?gid=579141368&single=true&output=csv',
+  balanz: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR3D4E84M0b2MiY2i0_mhYd3D7gz8b2zLKKjKS9kSSm2D7UwembpLNWzRZgZIPK78TrGwbAhJegF34-/pub?gid=1230617503&single=true&output=csv',
   historial: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR3D4E84M0b2MiY2i0_mhYd3D7gz8b2zLKKjKS9kSSm2D7UwembpLNWzRZgZIPK78TrGwbAhJegF34-/pub?gid=1806043005&single=true&output=csv',
 }
 
