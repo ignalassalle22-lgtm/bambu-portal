@@ -55,7 +55,7 @@ export default function Dashboard() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
         <StatCard
           label="Cartera ARS"
           value={formatCurrency(totalARS, 'ARS')}
@@ -83,7 +83,7 @@ export default function Dashboard() {
       </div>
 
       {/* Chart */}
-      <div className="bg-white/60 rounded-2xl p-4 sm:p-6 border border-hueso/50 mb-6">
+      <div className="bg-white/60 rounded-xl p-4 sm:p-5 border border-hueso/50 mb-5">
         <div className="flex items-center justify-between mb-4 gap-2">
           <div className="min-w-0">
             <h2 className="text-base sm:text-lg font-semibold text-bosque truncate">Evolucion de cartera</h2>
@@ -145,9 +145,9 @@ export default function Dashboard() {
       </div>
 
       {/* Bottom row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
         {/* Quick actions */}
-        <div className="bg-white/60 rounded-2xl p-5 border border-hueso/50">
+        <div className="bg-white/60 rounded-xl p-4 border border-hueso/50">
           <h2 className="text-base font-semibold text-bosque mb-3">Acceso rapido</h2>
           <div className="space-y-2">
             <Link
@@ -182,7 +182,7 @@ export default function Dashboard() {
         </div>
 
         {/* Recent requests */}
-        <div className="bg-white/60 rounded-2xl p-5 border border-hueso/50">
+        <div className="bg-white/60 rounded-xl p-4 border border-hueso/50">
           <div className="flex items-center justify-between mb-3 gap-2">
             <h2 className="text-base font-semibold text-bosque">Solicitudes recientes</h2>
             <Link

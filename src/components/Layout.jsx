@@ -8,6 +8,8 @@ import {
   Send,
   Menu,
   LogOut,
+  X,
+  User,
 } from 'lucide-react'
 import { CURRENT_USER } from '../lib/mockData'
 
@@ -19,38 +21,83 @@ const clientLinks = [
   { to: '/reportes', icon: FileText, label: 'Reportes' },
 ]
 
-function SidebarLink({ to, icon: Icon, label, collapsed, onClick }) {
+function SidebarLink({ to, icon: Icon, label, onClick }) {
   return (
     <NavLink
       to={to}
       end={to === '/'}
       onClick={onClick}
       className={({ isActive }) =>
-        `flex items-center gap-3 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-          collapsed ? 'px-3 py-3.5 justify-center' : 'px-4 py-3.5'
-        } ${
+        `flex items-center gap-3 rounded-lg text-[15px] font-medium transition-all duration-200 px-4 py-2.5 ${
           isActive
             ? 'bg-salvia/30 text-crema'
             : 'text-crema/70 hover:text-crema hover:bg-white/5'
         }`
       }
-      title={collapsed ? label : undefined}
     >
-      <Icon size={collapsed ? 22 : 18} strokeWidth={1.5} className="shrink-0" />
-      {!collapsed && <span>{label}</span>}
+      <Icon size={20} strokeWidth={1.5} className="shrink-0" />
+      <span>{label}</span>
     </NavLink>
   )
 }
 
-const SIDEBAR_COLLAPSED = 64
-const SIDEBAR_EXPANDED = 256
+const SIDEBAR_WIDTH = 220
 
 export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [hovered, setHovered] = useState(false)
-
   const closeMobile = () => setMobileOpen(false)
-  const collapsed = !hovered
+
+  const sidebarContent = (
+    <>
+      {/* Logo */}
+      <div className="px-6 pt-8 pb-6 shrink-0">
+        <h1 className="font-serif italic text-crema text-5xl tracking-tight leading-none">
+          Bambú
+        </h1>
+        <div className="flex items-center gap-2 mt-2">
+          <div className="h-px flex-1 bg-crema/30" />
+          <span className="text-crema/60 text-[11px] tracking-[0.22em] uppercase font-mono">
+            Inversiones
+          </span>
+        </div>
+      </div>
+
+      {/* Nav links */}
+      <nav className="flex-1 px-3 space-y-1 overflow-y-auto">
+        <p className="px-4 pt-1 pb-3 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
+          Mi cuenta
+        </p>
+        {clientLinks.map((link) => (
+          <SidebarLink key={link.to} {...link} onClick={mobileOpen ? closeMobile : undefined} />
+        ))}
+      </nav>
+
+      {/* Cerrar sesion */}
+      <div className="px-3 pb-3 shrink-0">
+        <button className="flex items-center gap-3 text-crema/50 hover:text-crema/80 text-sm transition-colors w-full rounded-lg px-4 py-2.5">
+          <LogOut size={18} strokeWidth={1.5} className="shrink-0" />
+          <span>Cerrar sesion</span>
+        </button>
+      </div>
+
+      {/* User info */}
+      <div className="px-4 py-4 border-t border-crema/10 shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-salvia/30 flex items-center justify-center shrink-0">
+            <User size={18} className="text-crema/80" strokeWidth={1.5} />
+          </div>
+          <div className="min-w-0">
+            <p className="text-crema/90 text-sm font-medium truncate">
+              {CURRENT_USER.full_name}
+            </p>
+            <p className="text-crema/50 text-[11px] font-mono tracking-wider">
+              N° {CURRENT_USER.comitente_number}
+            </p>
+          </div>
+        </div>
+      </div>
+    </>
+  )
 
   return (
     <div className="flex min-h-screen">
@@ -62,113 +109,32 @@ export default function Layout() {
         />
       )}
 
-      {/* Sidebar - desktop */}
+      {/* Sidebar - desktop (always visible) */}
       <div
-        className="hidden lg:block shrink-0 transition-all duration-300 ease-in-out"
-        style={{ width: collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED }}
+        className="hidden lg:block shrink-0"
+        style={{ width: SIDEBAR_WIDTH }}
       />
       <aside
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="hidden lg:flex fixed top-0 left-0 z-50 h-screen bg-bosque flex-col transition-all duration-300 ease-in-out overflow-hidden"
-        style={{ width: collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED }}
+        className="hidden lg:flex fixed top-0 left-0 z-50 h-screen bg-bosque flex-col overflow-hidden"
+        style={{ width: SIDEBAR_WIDTH }}
       >
-        {/* Logo */}
-        <div className={`shrink-0 transition-all duration-300 ${collapsed ? 'px-2 pt-6 pb-8' : 'px-6 pt-7 pb-3'}`}>
-          {collapsed ? (
-            <div className="text-center">
-              <p className="font-serif italic text-crema text-4xl leading-none">B</p>
-              <div className="h-px w-6 bg-crema/30 mx-auto mt-2" />
-            </div>
-          ) : (
-            <>
-              <h1 className="font-serif italic text-crema text-4xl tracking-tight leading-none">
-                Bambú
-              </h1>
-              <div className="flex items-center gap-2 mt-2">
-                <div className="h-px flex-1 bg-crema/30" />
-                <span className="text-crema/60 text-xs tracking-[0.22em] uppercase font-mono">
-                  Inversiones
-                </span>
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* User info */}
-        {!collapsed && (
-          <div className="px-6 py-4 mb-4 shrink-0 border-b border-crema/10">
-            <p className="text-crema/90 text-sm font-medium truncate">
-              {CURRENT_USER.full_name}
-            </p>
-            <p className="text-crema/50 text-xs font-mono tracking-wider">
-              N° {CURRENT_USER.comitente_number}
-            </p>
-          </div>
-        )}
-
-        {/* Nav links */}
-        <nav className={`flex-1 space-y-2 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-2 pt-2' : 'px-3 pt-1'}`}>
-          {!collapsed && (
-            <p className="px-4 pb-2 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
-              Mi cuenta
-            </p>
-          )}
-          {clientLinks.map((link) => (
-            <SidebarLink key={link.to} {...link} collapsed={collapsed} />
-          ))}
-        </nav>
-
-        {/* Footer */}
-        <div className="p-4 border-t border-crema/10 shrink-0">
-          <button className={`flex items-center gap-2 text-crema/50 hover:text-crema/80 text-sm transition-colors w-full rounded-lg py-2.5 ${
-            collapsed ? 'justify-center px-2' : 'px-4'
-          }`}>
-            <LogOut size={16} strokeWidth={1.5} className="shrink-0" />
-            {!collapsed && <span>Cerrar sesion</span>}
-          </button>
-        </div>
+        {sidebarContent}
       </aside>
 
       {/* Sidebar - mobile */}
       <aside
-        className={`lg:hidden fixed top-0 left-0 z-50 h-screen w-64 bg-bosque flex flex-col transition-transform duration-300 ${
+        className={`lg:hidden fixed top-0 left-0 z-50 h-screen bg-bosque flex flex-col transition-transform duration-300 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
+        style={{ width: SIDEBAR_WIDTH }}
       >
-        <div className="p-6 pb-2">
-          <h1 className="font-serif italic text-crema text-3xl tracking-tight leading-none">
-            Bambú
-          </h1>
-          <div className="flex items-center gap-2 mt-1">
-            <div className="h-px flex-1 bg-crema/30" />
-            <span className="text-crema/60 text-[10px] tracking-[0.22em] uppercase font-mono">
-              Inversiones
-            </span>
-          </div>
-        </div>
-        <div className="px-6 py-3 mb-1">
-          <p className="text-crema/90 text-sm font-medium truncate">
-            {CURRENT_USER.full_name}
-          </p>
-          <p className="text-crema/50 text-xs font-mono tracking-wider">
-            N° {CURRENT_USER.comitente_number}
-          </p>
-        </div>
-        <nav className="flex-1 px-3 space-y-1 overflow-y-auto">
-          <p className="px-4 pt-2 pb-1 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
-            Mi cuenta
-          </p>
-          {clientLinks.map((link) => (
-            <SidebarLink key={link.to} {...link} collapsed={false} onClick={closeMobile} />
-          ))}
-        </nav>
-        <div className="p-4 border-t border-crema/10">
-          <button className="flex items-center gap-2 text-crema/50 hover:text-crema/80 text-sm transition-colors w-full px-4 py-2">
-            <LogOut size={16} strokeWidth={1.5} />
-            <span>Cerrar sesion</span>
-          </button>
-        </div>
+        <button
+          onClick={closeMobile}
+          className="absolute top-4 right-4 text-crema/60 hover:text-crema"
+        >
+          <X size={20} />
+        </button>
+        {sidebarContent}
       </aside>
 
       {/* Main content */}
@@ -187,7 +153,7 @@ export default function Layout() {
           <div className="w-8" />
         </header>
 
-        <div className="p-5 lg:p-8 xl:p-10 max-w-5xl mx-auto w-full">
+        <div className="p-5 lg:p-6 xl:p-8">
           <Outlet />
         </div>
       </main>
