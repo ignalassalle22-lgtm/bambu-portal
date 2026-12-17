@@ -22,8 +22,8 @@ export default function Reportes() {
   return (
     <div>
       <div style={{ marginBottom: 32 }}>
-        <h1 className="text-3xl font-semibold text-bosque tracking-tight">Reportes</h1>
-        <p className="text-piedra text-sm mt-1">Reportes semanales y mensuales de tu cartera</p>
+        <h1 style={{ fontSize: 28, fontWeight: 600, color: '#1F3A2B', letterSpacing: '-0.02em' }}>Reportes</h1>
+        <p style={{ color: '#8A8478', fontSize: 14, marginTop: 4 }}>Reportes semanales y mensuales de tu cartera</p>
       </div>
 
       {months.map(month => {
@@ -32,7 +32,7 @@ export default function Reportes() {
 
         return (
           <div key={month} style={{ marginBottom: 32 }}>
-            <h2 className="text-[10px] tracking-[0.22em] uppercase text-piedra font-mono mb-3 px-1 capitalize">
+            <h2 style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', marginBottom: 12, paddingLeft: 4, textTransform: 'capitalize' }}>
               {monthName} {year}
             </h2>
             <div className="space-y-2">

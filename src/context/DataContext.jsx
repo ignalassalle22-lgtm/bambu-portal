@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
-import { fetchCuentas, fetchPosiciones, fetchHistorial } from '../lib/sheets'
+import { fetchCuentas, fetchPosiciones, fetchHistorial, fetchTiposCambio } from '../lib/sheets'
 import { mockPositions, mockHistory, mockRequests, mockReports, CURRENT_USER } from '../lib/mockData'
 
 const DataContext = createContext()
@@ -13,6 +13,7 @@ export function DataProvider({ children }) {
   const [history, setHistory] = useState([])
   const [requests] = useState(mockRequests)
   const [reports] = useState(mockReports)
+  const [tiposCambio, setTiposCambio] = useState({ usd_mep: 0, usd_cable: 0 })
   const [loading, setLoading] = useState(true)
   const [dataSource, setDataSource] = useState('mock') // 'sheets' o 'mock'
 
@@ -20,11 +21,16 @@ export function DataProvider({ children }) {
     async function loadData() {
       setLoading(true)
       try {
-        const [cuentas, posiciones, historial] = await Promise.all([
+        const [cuentas, posiciones, historial, rates] = await Promise.all([
           fetchCuentas(),
           fetchPosiciones(),
           fetchHistorial(),
+          fetchTiposCambio(),
         ])
+
+        if (rates.usd_mep > 0 || rates.usd_cable > 0) {
+          setTiposCambio(rates)
+        }
 
         // Buscar usuario por comitente
         const cuenta = cuentas.find(c => c.comitente_number === COMITENTE)
@@ -71,6 +77,7 @@ export function DataProvider({ children }) {
       history,
       requests,
       reports,
+      tiposCambio,
       loading,
       dataSource,
     }}>

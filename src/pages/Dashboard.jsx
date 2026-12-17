@@ -10,7 +10,7 @@ import { useData } from '../context/DataContext'
 import { formatCurrency, formatDateShort } from '../lib/utils'
 
 export default function Dashboard() {
-  const { user, positions, history, requests, reports } = useData()
+  const { user, positions, history, requests, reports, tiposCambio } = useData()
 
   const totalARS = useMemo(
     () => positions.filter(p => p.moneda === 'ARS').reduce((s, p) => s + p.valor_actual, 0),
@@ -20,6 +20,14 @@ export default function Dashboard() {
     () => positions.filter(p => p.moneda === 'USD').reduce((s, p) => s + p.valor_actual, 0),
     [positions]
   )
+
+  // Valuaciones totales en cada moneda
+  const valuaciones = useMemo(() => {
+    const ars = totalARS + (tiposCambio.usd_mep > 0 ? totalUSD * tiposCambio.usd_mep : 0)
+    const usdMep = tiposCambio.usd_mep > 0 ? totalARS / tiposCambio.usd_mep + totalUSD : totalUSD
+    const usdCable = tiposCambio.usd_cable > 0 ? totalARS / tiposCambio.usd_cable + totalUSD : totalUSD
+    return { ars, usdMep, usdCable }
+  }, [totalARS, totalUSD, tiposCambio])
 
   const last30 = useMemo(() => history.slice(-30), [history])
   const rendimiento30d = useMemo(() => {
@@ -48,10 +56,10 @@ export default function Dashboard() {
     <div>
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
-        <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">
+        <h1 style={{ fontSize: 28, fontWeight: 600, color: '#1F3A2B', letterSpacing: '-0.02em' }}>
           Buen dia, {user.full_name.split(' ')[0]}
         </h1>
-        <p className="text-piedra text-sm mt-1">
+        <p style={{ color: '#8A8478', fontSize: 14, marginTop: 4 }}>
           Resumen al {formatDateShort(positions[0]?.fecha_actualizacion)}
         </p>
       </div>
@@ -60,20 +68,18 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3" style={{ marginBottom: 32 }}>
         <StatCard
           label="Cartera ARS"
-          value={formatCurrency(totalARS, 'ARS')}
+          value={formatCurrency(valuaciones.ars, 'ARS')}
           icon={Briefcase}
         />
         <StatCard
-          label="Cartera USD"
-          value={formatCurrency(totalUSD, 'USD')}
+          label="Cartera USD MEP"
+          value={formatCurrency(valuaciones.usdMep, 'USD')}
           icon={Briefcase}
         />
         <StatCard
-          label="Rend. 7D"
-          value={`${rendimiento7d >= 0 ? '+' : ''}${rendimiento7d.toFixed(2)}%`}
-          change={rendimiento7d}
-          subtitle="USD"
-          icon={TrendingUp}
+          label="Cartera USD Cable"
+          value={formatCurrency(valuaciones.usdCable, 'USD')}
+          icon={Briefcase}
         />
         <StatCard
           label="Rend. 30D"
@@ -89,7 +95,7 @@ export default function Dashboard() {
         <div className="flex items-center justify-between mb-4 gap-2">
           <div className="min-w-0">
             <h2 className="text-base sm:text-lg font-semibold text-bosque truncate">Evolucion de cartera</h2>
-            <p className="text-[10px] text-piedra font-mono tracking-wider uppercase">Ultimos 30 dias · USD</p>
+            <p style={{ fontSize: 10, color: '#8A8478', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Ultimos 30 dias · USD</p>
           </div>
           <Link
             to="/rendimientos"

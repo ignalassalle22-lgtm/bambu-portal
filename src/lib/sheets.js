@@ -26,7 +26,20 @@ function parseCSV(text) {
 
 function toNumber(val) {
   if (!val) return 0
-  const clean = val.replace(/[^\d.,-]/g, '').replace(',', '.')
+  // Remove $, spaces, quotes
+  let clean = val.replace(/[$"\s]/g, '')
+  // Handle format like "1,659.68" (comma = thousands, dot = decimal)
+  if (clean.includes('.') && clean.includes(',')) {
+    clean = clean.replace(/,/g, '')
+  } else if (clean.includes(',')) {
+    // Could be "1,5" (decimal) or "1,000" (thousands)
+    const parts = clean.split(',')
+    if (parts[parts.length - 1].length === 3 && parts.length > 1) {
+      clean = clean.replace(/,/g, '') // thousands separator
+    } else {
+      clean = clean.replace(',', '.') // decimal separator
+    }
+  }
   return parseFloat(clean) || 0
 }
 
@@ -65,6 +78,24 @@ export async function fetchPosiciones() {
   } catch (e) {
     console.error('Error fetching posiciones:', e)
     return []
+  }
+}
+
+export async function fetchTiposCambio() {
+  try {
+    const res = await fetch(SHEETS.cuentas)
+    const text = await res.text()
+    const rows = parseCSV(text)
+    const rates = { usd_mep: 0, usd_cable: 0 }
+    rows.forEach(row => {
+      const param = (row.parametro || '').trim().toLowerCase()
+      if (param === 'usd_mep') rates.usd_mep = toNumber(row.valor)
+      if (param === 'usd_cable') rates.usd_cable = toNumber(row.valor)
+    })
+    return rates
+  } catch (e) {
+    console.error('Error fetching tipos de cambio:', e)
+    return { usd_mep: 0, usd_cable: 0 }
   }
 }
 

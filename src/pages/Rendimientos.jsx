@@ -66,8 +66,8 @@ export default function Rendimientos() {
   return (
     <div>
       <div style={{ marginBottom: 32 }}>
-        <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Rendimientos</h1>
-        <p className="text-piedra text-sm mt-1">Evolucion y performance de tu cartera</p>
+        <h1 style={{ fontSize: 28, fontWeight: 600, color: '#1F3A2B', letterSpacing: '-0.02em' }}>Rendimientos</h1>
+        <p style={{ color: '#8A8478', fontSize: 14, marginTop: 4 }}>Evolucion y performance de tu cartera</p>
       </div>
 
       {/* Period selector + currency toggle */}
@@ -114,7 +114,7 @@ export default function Rendimientos() {
       {/* Rendimiento summary */}
       <div className="grid grid-cols-2 gap-3" style={{ marginBottom: 32 }}>
         <div className="bg-white/60 rounded-2xl p-4 sm:p-5 border border-hueso/50 overflow-hidden">
-          <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-piedra font-mono">
+          <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono' }}>
             Rendimiento
           </span>
           <div className="flex items-center gap-2 mt-2">
@@ -131,7 +131,7 @@ export default function Rendimientos() {
           </div>
         </div>
         <div className="bg-white/60 rounded-2xl p-4 sm:p-5 border border-hueso/50 overflow-hidden">
-          <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-piedra font-mono">
+          <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono' }}>
             Ganancia / Perdida
           </span>
           <p className={`text-xl sm:text-2xl font-mono font-semibold tracking-tight mt-2 truncate ${
@@ -144,8 +144,8 @@ export default function Rendimientos() {
 
       {/* Chart */}
       <div className="bg-white/60 rounded-2xl p-4 sm:p-6 border border-hueso/50" style={{ marginBottom: 32 }}>
-        <h2 className="text-base sm:text-lg font-semibold text-bosque mb-1">Evolucion del valor</h2>
-        <p className="text-[10px] text-piedra font-mono tracking-wider uppercase mb-4">
+        <h2 style={{ fontSize: 18, fontWeight: 600, color: '#1F3A2B', marginBottom: 4 }}>Evolucion del valor</h2>
+        <p style={{ fontSize: 10, color: '#8A8478', fontFamily: 'IBM Plex Mono', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 16 }}>
           {currency.toUpperCase()} · {PERIODS.find(p => p.key === period)?.label}
         </p>
         <div>
@@ -205,8 +205,8 @@ export default function Rendimientos() {
       {/* Rendimiento por especie */}
       <div className="bg-white/60 rounded-2xl border border-hueso/50 overflow-hidden">
         <div className="px-5 py-3 border-b border-hueso/30">
-          <h2 className="text-base sm:text-lg font-semibold text-bosque">Rendimiento por especie</h2>
-          <p className="text-xs text-piedra mt-0.5">Variacion desde precio de compra</p>
+          <h2 style={{ fontSize: 18, fontWeight: 600, color: '#1F3A2B' }}>Rendimiento por especie</h2>
+          <p style={{ fontSize: 12, color: '#8A8478', marginTop: 2 }}>Variacion desde precio de compra</p>
         </div>
         <div className="divide-y divide-hueso/20">
           {especieRendimientos.map(esp => (

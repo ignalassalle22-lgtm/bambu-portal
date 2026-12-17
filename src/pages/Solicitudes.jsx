@@ -48,8 +48,8 @@ export default function Solicitudes() {
     <div>
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3" style={{ marginBottom: 32 }}>
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Solicitudes</h1>
-          <p className="text-piedra text-sm mt-1">Retiros, depositos y consultas</p>
+          <h1 style={{ fontSize: 28, fontWeight: 600, color: '#1F3A2B', letterSpacing: '-0.02em' }}>Solicitudes</h1>
+          <p style={{ color: '#8A8478', fontSize: 14, marginTop: 4 }}>Retiros, depositos y consultas</p>
         </div>
         <button
           onClick={() => setShowForm(!showForm)}
@@ -76,7 +76,7 @@ export default function Solicitudes() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="text-[10px] tracking-[0.18em] uppercase text-piedra font-mono block mb-2">
+                <label style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', display: 'block', marginBottom: 8 }}>
                   Tipo de solicitud
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -115,7 +115,7 @@ export default function Solicitudes() {
               {form.tipo !== 'consulta' && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[10px] tracking-[0.18em] uppercase text-piedra font-mono block mb-1.5">
+                    <label style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', display: 'block', marginBottom: 6 }}>
                       Monto
                     </label>
                     <input
@@ -128,7 +128,7 @@ export default function Solicitudes() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] tracking-[0.18em] uppercase text-piedra font-mono block mb-1.5">
+                    <label style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', display: 'block', marginBottom: 6 }}>
                       Moneda
                     </label>
                     <div className="flex gap-2">
@@ -152,7 +152,7 @@ export default function Solicitudes() {
               )}
 
               <div>
-                <label className="text-[10px] tracking-[0.18em] uppercase text-piedra font-mono block mb-1.5">
+                <label style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', display: 'block', marginBottom: 6 }}>
                   Descripcion / detalle
                 </label>
                 <textarea
@@ -221,7 +221,7 @@ export default function Solicitudes() {
                       <p className="text-sm font-mono font-semibold text-tinta">
                         {formatCurrency(req.monto, req.moneda)}
                       </p>
-                      <p className="text-[10px] text-piedra font-mono">{req.moneda}</p>
+                      <p style={{ fontSize: 10, color: '#8A8478', fontFamily: 'IBM Plex Mono' }}>{req.moneda}</p>
                     </div>
                   )}
                 </div>

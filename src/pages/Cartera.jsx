@@ -32,18 +32,18 @@ export default function Cartera() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4" style={{ marginBottom: 32 }}>
         <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Cartera</h1>
-          <p className="text-piedra text-sm mt-1">
+          <h1 style={{ fontSize: 28, fontWeight: 600, color: '#1F3A2B', letterSpacing: '-0.02em' }}>Cartera</h1>
+          <p style={{ color: '#8A8478', fontSize: 14, marginTop: 4 }}>
             Posiciones al {formatDateShort(fechaActualizacion)}
           </p>
         </div>
         <div className="flex gap-3 font-mono text-sm">
           <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
-            <span className="text-piedra text-[10px] tracking-[0.18em] uppercase block">ARS</span>
+            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>ARS</span>
             <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.ars, 'ARS')}</span>
           </div>
           <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
-            <span className="text-piedra text-[10px] tracking-[0.18em] uppercase block">USD</span>
+            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>USD</span>
             <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.usd, 'USD')}</span>
           </div>
         </div>
@@ -90,12 +90,12 @@ export default function Cartera() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-hueso/40">
-              <th className="text-left px-4 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Ticker</th>
-              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Var. %</th>
-              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Cantidad</th>
-              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium hidden md:table-cell">P. Compra</th>
-              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">P. Actual</th>
-              <th className="text-right px-4 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Valor</th>
+              <th style={{ textAlign: 'left', padding: '12px 16px', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', fontWeight: 500, whiteSpace: 'nowrap' }}>Ticker</th>
+              <th style={{ textAlign: 'right', padding: '12px 12px', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', fontWeight: 500, whiteSpace: 'nowrap' }}>Var. %</th>
+              <th style={{ textAlign: 'right', padding: '12px 12px', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', fontWeight: 500, whiteSpace: 'nowrap' }}>Cantidad</th>
+              <th className="hidden md:table-cell" style={{ textAlign: 'right', padding: '12px 12px', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', fontWeight: 500, whiteSpace: 'nowrap' }}>P. Compra</th>
+              <th style={{ textAlign: 'right', padding: '12px 12px', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', fontWeight: 500, whiteSpace: 'nowrap' }}>P. Actual</th>
+              <th style={{ textAlign: 'right', padding: '12px 16px', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', fontWeight: 500, whiteSpace: 'nowrap' }}>Valor</th>
             </tr>
           </thead>
           <tbody>
@@ -112,7 +112,7 @@ export default function Cartera() {
                 >
                   <td className="px-4 py-3">
                     <span className="font-mono font-semibold text-tinta">{pos.ticker}</span>
-                    <span className="ml-2 text-[9px] tracking-[0.12em] uppercase text-piedra font-mono bg-crema-200/60 px-1.5 py-0.5 rounded">
+                    <span style={{ marginLeft: 8, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', backgroundColor: 'rgba(215,205,182,0.3)', padding: '2px 6px', borderRadius: 4 }}>
                       {pos.tipo === 'fci' ? 'FCI' : pos.tipo}
                     </span>
                   </td>
@@ -129,7 +129,7 @@ export default function Cartera() {
                   <td className="px-3 py-3 font-mono text-right text-piedra hidden md:table-cell">{formatNumber(pos.precio_compra)}</td>
                   <td className="px-3 py-3 font-mono text-right text-tinta">{formatNumber(pos.precio_actual)}</td>
                   <td className="px-4 py-3 font-mono text-right text-tinta font-medium">
-                    <span className="text-[10px] text-piedra mr-1">{pos.moneda}</span>
+                    <span style={{ fontSize: 10, color: '#8A8478', marginRight: 4 }}>{pos.moneda}</span>
                     {formatNumber(pos.valor_actual, 0)}
                   </td>
                 </tr>
