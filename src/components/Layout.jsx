@@ -63,13 +63,15 @@ export default function Layout() {
       </div>
 
       {/* Nav links */}
-      <nav className="flex-1 px-3 space-y-4 overflow-y-auto">
-        <p className="px-4 pt-1 pb-1 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
+      <nav className="flex-1 px-3 overflow-y-auto">
+        <p className="px-4 pt-1 pb-3 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
           Mi cuenta
         </p>
-        {clientLinks.map((link) => (
-          <SidebarLink key={link.to} {...link} onClick={mobileOpen ? closeMobile : undefined} />
-        ))}
+        <div className="flex flex-col gap-3">
+          {clientLinks.map((link) => (
+            <SidebarLink key={link.to} {...link} onClick={mobileOpen ? closeMobile : undefined} />
+          ))}
+        </div>
       </nav>
 
       {/* Cerrar sesion */}
@@ -138,7 +140,7 @@ export default function Layout() {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 min-w-0">
+      <main className="flex-1 min-w-0 overflow-x-hidden">
         {/* Mobile header */}
         <header className="lg:hidden sticky top-0 z-30 bg-bosque px-4 py-3 flex items-center justify-between">
           <button

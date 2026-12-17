@@ -83,7 +83,7 @@ export default function Dashboard() {
       </div>
 
       {/* Chart */}
-      <div className="bg-white/60 rounded-xl p-4 sm:p-5 border border-hueso/50 mb-5">
+      <div className="bg-white/60 rounded-xl p-4 sm:p-5 border border-hueso/50 mb-5 overflow-hidden">
         <div className="flex items-center justify-between mb-4 gap-2">
           <div className="min-w-0">
             <h2 className="text-base sm:text-lg font-semibold text-bosque truncate">Evolucion de cartera</h2>
