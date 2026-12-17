@@ -7,7 +7,7 @@ const TIPOS = ['todos', 'accion', 'bono', 'cedear', 'fci', 'caucion']
 const MONEDAS = ['todas', 'ARS', 'USD']
 
 export default function Cartera() {
-  const { positions } = useData()
+  const { positions, tiposCambio } = useData()
   const [filterTipo, setFilterTipo] = useState('todos')
   const [filterMoneda, setFilterMoneda] = useState('todas')
 
@@ -20,10 +20,13 @@ export default function Cartera() {
   }, [filterTipo, filterMoneda])
 
   const totals = useMemo(() => {
-    const ars = filtered.filter(p => p.moneda === 'ARS').reduce((s, p) => s + p.valor_actual, 0)
-    const usd = filtered.filter(p => p.moneda === 'USD').reduce((s, p) => s + p.valor_actual, 0)
-    return { ars, usd }
-  }, [filtered])
+    const arsRaw = filtered.filter(p => p.moneda === 'ARS').reduce((s, p) => s + p.valor_actual, 0)
+    const usdRaw = filtered.filter(p => p.moneda === 'USD').reduce((s, p) => s + p.valor_actual, 0)
+    const ars = arsRaw + (tiposCambio.usd_mep > 0 ? usdRaw * tiposCambio.usd_mep : 0)
+    const usdMep = tiposCambio.usd_mep > 0 ? arsRaw / tiposCambio.usd_mep + usdRaw : usdRaw
+    const usdCable = tiposCambio.usd_cable > 0 ? arsRaw / tiposCambio.usd_cable + usdRaw : usdRaw
+    return { ars, usdMep, usdCable }
+  }, [filtered, tiposCambio])
 
   const fechaActualizacion = positions[0]?.fecha_actualizacion
 
@@ -43,8 +46,12 @@ export default function Cartera() {
             <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.ars, 'ARS')}</span>
           </div>
           <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
-            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>USD</span>
-            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.usd, 'USD')}</span>
+            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>USD MEP</span>
+            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.usdMep, 'USD')}</span>
+          </div>
+          <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
+            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>USD Cable</span>
+            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.usdCable, 'USD')}</span>
           </div>
         </div>
       </div>
