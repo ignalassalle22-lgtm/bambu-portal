@@ -147,7 +147,7 @@ export default function Rendimientos() {
         <p className="text-[10px] text-piedra font-mono tracking-wider uppercase mb-4">
           {currency.toUpperCase()} · {PERIODS.find(p => p.key === period)?.label}
         </p>
-        <div className="-ml-2 -mr-2">
+        <div>
         <ResponsiveContainer width="100%" height={300}>
           <AreaChart data={chartData}>
             <defs>

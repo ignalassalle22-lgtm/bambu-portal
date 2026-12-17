@@ -63,8 +63,8 @@ export default function Layout() {
       </div>
 
       {/* Nav links */}
-      <nav className="flex-1 px-3 space-y-1 overflow-y-auto">
-        <p className="px-4 pt-1 pb-3 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
+      <nav className="flex-1 px-3 space-y-4 overflow-y-auto">
+        <p className="px-4 pt-1 pb-1 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
           Mi cuenta
         </p>
         {clientLinks.map((link) => (
@@ -153,7 +153,7 @@ export default function Layout() {
           <div className="w-8" />
         </header>
 
-        <div className="p-5 lg:p-6 xl:p-8">
+        <div className="p-5 lg:px-10 lg:py-7 xl:px-14 xl:py-8">
           <Outlet />
         </div>
       </main>

@@ -96,7 +96,7 @@ export default function Dashboard() {
             Detalle <ArrowRight size={14} />
           </Link>
         </div>
-        <div className="-ml-2 -mr-2">
+        <div>
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={chartData}>
               <defs>
