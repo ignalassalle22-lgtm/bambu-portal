@@ -30,15 +30,26 @@ export function DataProvider({ children }) {
           setTiposCambio(rates)
         }
 
-        // Guardar todo
-        const validCuentas = cuentas.filter(c => c.comitente_number > 0)
-        setAllCuentas(validCuentas)
+        // Armar lista de cuentas desde las posiciones reales
+        const cuentasMap = new Map()
+        posiciones.forEach(p => {
+          if (p.comitente_number > 0 && !cuentasMap.has(p.comitente_number)) {
+            cuentasMap.set(p.comitente_number, {
+              comitente_number: p.comitente_number,
+              full_name: p.titular || `Comitente ${p.comitente_number}`,
+              plataforma: p.plataforma || '',
+            })
+          }
+        })
+        const cuentasFromPositions = Array.from(cuentasMap.values())
+          .sort((a, b) => a.full_name.localeCompare(b.full_name))
+
+        setAllCuentas(cuentasFromPositions)
         setAllPositions(posiciones)
         setAllHistory(historial)
 
-        // Seleccionar primera cuenta por defecto
-        if (validCuentas.length > 0) {
-          setSelectedCuenta(validCuentas[0])
+        if (cuentasFromPositions.length > 0) {
+          setSelectedCuenta(cuentasFromPositions[0])
           setDataSource('sheets')
         } else {
           setDataSource('mock')

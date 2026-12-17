@@ -105,6 +105,7 @@ export async function fetchPosiciones() {
         return {
           id: `cocos-${i}`,
           comitente_number: parseInt(row.comitente) || 0,
+          titular: row.cuenta || '',
           ticker: row.ticker || '',
           instrumento: row.instrumento || '',
           cantidad: nominales,
@@ -134,6 +135,7 @@ export async function fetchPosiciones() {
         return {
           id: `balanz-${i}`,
           comitente_number: parseInt(row.comitente) || 0,
+          titular: row.titular || '',
           ticker: row.ticker === '(sin ticker)' ? 'CASH' : (row.ticker || ''),
           instrumento: row.instrumento || '',
           cantidad: toNumber(row[cantidadKey] || ''),
