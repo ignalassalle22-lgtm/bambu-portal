@@ -5,17 +5,17 @@ export default function StatCard({ label, value, change, subtitle, icon: Icon })
   const isNeutral = change === 0 || change == null
 
   return (
-    <div className="bg-white/60 rounded-xl border border-hueso/50 overflow-hidden min-w-0">
-      <div className="p-4">
-        <div className="flex items-start justify-between mb-2">
-          <span className="text-[10px] uppercase text-piedra font-mono leading-tight">
+    <div style={{ backgroundColor: 'rgba(255,255,255,0.6)', borderRadius: 12, border: '1px solid #D7CDB6', overflow: 'hidden', minWidth: 0, padding: 16 }}>
+      <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+          <span style={{ fontSize: 10, textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', lineHeight: 1.2 }}>
             {label}
           </span>
           {Icon && (
-            <Icon size={14} className="text-piedra/40 shrink-0 ml-1" strokeWidth={1.5} />
+            <Icon size={14} style={{ color: '#8A847866', flexShrink: 0, marginLeft: 4 }} strokeWidth={1.5} />
           )}
         </div>
-        <p className="text-base font-semibold font-mono text-tinta tracking-tight truncate leading-tight">
+        <p style={{ fontSize: 15, fontWeight: 600, fontFamily: 'IBM Plex Mono', color: '#2A2622', letterSpacing: '-0.02em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {value}
         </p>
         {change != null && (

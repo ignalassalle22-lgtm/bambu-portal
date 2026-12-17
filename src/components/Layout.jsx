@@ -95,8 +95,11 @@ export default function Layout() {
           )}
         </div>
 
-        {/* Nav links - pushed down */}
-        <nav className={`flex-1 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-2 pt-8' : 'px-3 pt-10'}`}>
+        {/* Nav links - pushed down with inline style */}
+        <nav
+          className={`flex-1 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-2' : 'px-3'}`}
+          style={{ paddingTop: collapsed ? 60 : 80 }}
+        >
           {!collapsed && (
             <p className="px-4 pb-3 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
               Mi cuenta
@@ -217,7 +220,7 @@ export default function Layout() {
           <div className="w-8" />
         </header>
 
-        <div className="p-5 lg:px-12 lg:py-7 xl:px-16 xl:py-8">
+        <div style={{ padding: '28px 48px' }}>
           <Outlet />
         </div>
       </main>
