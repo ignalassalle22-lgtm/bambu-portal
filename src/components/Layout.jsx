@@ -10,6 +10,7 @@ import {
   LogOut,
   X,
   User,
+  ChevronDown,
 } from 'lucide-react'
 import { useData } from '../context/DataContext'
 
@@ -48,9 +49,10 @@ const SIDEBAR_COLLAPSED = 64
 const SIDEBAR_EXPANDED = 220
 
 export default function Layout() {
-  const { user } = useData()
+  const { user, allCuentas, switchCuenta, selectedCuenta } = useData()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [hovered, setHovered] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
   const closeMobile = () => setMobileOpen(false)
   const collapsed = !hovered
 
@@ -123,8 +125,8 @@ export default function Layout() {
           </button>
         </div>
 
-        {/* User info */}
-        <div className={`border-t border-crema/10 shrink-0 ${collapsed ? 'px-2 py-3' : 'px-4 py-4'}`}>
+        {/* User info + account switcher */}
+        <div className={`border-t border-crema/10 shrink-0 relative ${collapsed ? 'px-2 py-3' : 'px-3 py-3'}`}>
           {collapsed ? (
             <div className="flex justify-center">
               <div className="w-9 h-9 rounded-full bg-salvia/30 flex items-center justify-center">
@@ -132,19 +134,66 @@ export default function Layout() {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-salvia/30 flex items-center justify-center shrink-0">
-                <User size={18} className="text-crema/80" strokeWidth={1.5} />
-              </div>
-              <div className="min-w-0">
-                <p className="text-crema/90 text-sm font-medium truncate">
-                  {user.full_name}
-                </p>
-                <p className="text-crema/50 text-[11px] font-mono tracking-wider">
-                  N° {user.comitente_number}
-                </p>
-              </div>
-            </div>
+            <>
+              <button
+                onClick={() => setAccountOpen(!accountOpen)}
+                className="flex items-center gap-3 w-full rounded-lg px-2 py-2 hover:bg-white/5 transition-colors"
+              >
+                <div className="w-9 h-9 rounded-full bg-salvia/30 flex items-center justify-center shrink-0">
+                  <User size={18} className="text-crema/80" strokeWidth={1.5} />
+                </div>
+                <div className="min-w-0 flex-1 text-left">
+                  <p className="text-crema/90 text-sm font-medium truncate">
+                    {user.full_name}
+                  </p>
+                  <p className="text-crema/50 text-[11px] font-mono tracking-wider">
+                    N° {user.comitente_number}
+                  </p>
+                </div>
+                <ChevronDown
+                  size={14}
+                  className={`text-crema/40 shrink-0 transition-transform ${accountOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+              {accountOpen && allCuentas.length > 0 && (
+                <div
+                  className="absolute bottom-full left-3 right-3 mb-1 rounded-lg overflow-hidden shadow-lg"
+                  style={{ backgroundColor: '#162E22', border: '1px solid rgba(245,239,224,0.1)' }}
+                >
+                  <div style={{ padding: '6px 10px', borderBottom: '1px solid rgba(245,239,224,0.08)' }}>
+                    <span style={{ fontSize: 9, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(245,239,224,0.35)', fontFamily: 'IBM Plex Mono' }}>
+                      Cambiar cuenta
+                    </span>
+                  </div>
+                  <div style={{ maxHeight: 200, overflowY: 'auto' }}>
+                    {allCuentas.map(cuenta => (
+                      <button
+                        key={cuenta.comitente_number}
+                        onClick={() => {
+                          switchCuenta(cuenta.comitente_number)
+                          setAccountOpen(false)
+                        }}
+                        className="w-full text-left px-3 py-2 hover:bg-white/5 transition-colors flex items-center gap-2"
+                        style={{
+                          backgroundColor: selectedCuenta?.comitente_number === cuenta.comitente_number
+                            ? 'rgba(122,138,110,0.2)' : 'transparent',
+                        }}
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="text-crema/90 text-xs font-medium truncate">{cuenta.full_name}</p>
+                          <p className="text-crema/40 font-mono" style={{ fontSize: 10 }}>
+                            N° {cuenta.comitente_number}
+                            {cuenta.plataforma && (
+                              <span className="ml-1.5 text-crema/25">· {cuenta.plataforma}</span>
+                            )}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       </aside>
@@ -188,20 +237,19 @@ export default function Layout() {
             <span>Cerrar sesion</span>
           </button>
         </div>
-        <div className="px-4 py-4 border-t border-crema/10">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-salvia/30 flex items-center justify-center shrink-0">
-              <User size={18} className="text-crema/80" strokeWidth={1.5} />
-            </div>
-            <div className="min-w-0">
-              <p className="text-crema/90 text-sm font-medium truncate">
-                {user.full_name}
-              </p>
-              <p className="text-crema/50 text-[11px] font-mono tracking-wider">
-                N° {user.comitente_number}
-              </p>
-            </div>
-          </div>
+        <div className="px-3 py-3 border-t border-crema/10">
+          <select
+            value={selectedCuenta?.comitente_number || ''}
+            onChange={e => switchCuenta(parseInt(e.target.value))}
+            className="w-full rounded-lg px-3 py-2 text-sm text-crema bg-white/5 border border-crema/10 font-mono appearance-none"
+            style={{ backgroundImage: 'none' }}
+          >
+            {allCuentas.map(c => (
+              <option key={c.comitente_number} value={c.comitente_number} style={{ color: '#1F3A2B' }}>
+                {c.full_name} · N° {c.comitente_number}
+              </option>
+            ))}
+          </select>
         </div>
       </aside>
 

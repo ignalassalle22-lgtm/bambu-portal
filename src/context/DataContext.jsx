@@ -1,17 +1,14 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import { fetchCuentas, fetchPosiciones, fetchHistorial, fetchTiposCambio } from '../lib/sheets'
 import { mockPositions, mockHistory, mockRequests, mockReports, CURRENT_USER } from '../lib/mockData'
 
 const DataContext = createContext()
 
-// Nombre del usuario logueado (sin auth, hardcodeado)
-// Se usa para buscar TODOS sus comitentes en la hoja cuentas
-const USER_NAME = 'nacho'
-
 export function DataProvider({ children }) {
-  const [user, setUser] = useState(CURRENT_USER)
-  const [positions, setPositions] = useState([])
-  const [history, setHistory] = useState([])
+  const [allCuentas, setAllCuentas] = useState([])
+  const [allPositions, setAllPositions] = useState([])
+  const [allHistory, setAllHistory] = useState([])
+  const [selectedCuenta, setSelectedCuenta] = useState(null)
   const [requests] = useState(mockRequests)
   const [reports] = useState(mockReports)
   const [tiposCambio, setTiposCambio] = useState({ usd_mep: 0, usd_cable: 0 })
@@ -33,53 +30,49 @@ export function DataProvider({ children }) {
           setTiposCambio(rates)
         }
 
-        // Buscar TODAS las cuentas del usuario (puede tener cocos + balanz)
-        const misCuentas = cuentas.filter(c =>
-          c.full_name.toLowerCase().includes(USER_NAME.toLowerCase())
-        )
-        const misComitentes = misCuentas.map(c => c.comitente_number)
+        // Guardar todo
+        const validCuentas = cuentas.filter(c => c.comitente_number > 0)
+        setAllCuentas(validCuentas)
+        setAllPositions(posiciones)
+        setAllHistory(historial)
 
-        if (misCuentas.length > 0) {
-          setUser({
-            ...CURRENT_USER,
-            full_name: misCuentas[0].full_name,
-            comitente_number: misComitentes[0],
-            comitentes: misComitentes,
-          })
-        }
-
-        // Posiciones de TODOS los comitentes del usuario
-        const misPosiciones = misComitentes.length > 0
-          ? posiciones.filter(p => misComitentes.includes(p.comitente_number))
-          : []
-
-        if (misPosiciones.length > 0) {
-          setPositions(misPosiciones)
+        // Seleccionar primera cuenta por defecto
+        if (validCuentas.length > 0) {
+          setSelectedCuenta(validCuentas[0])
           setDataSource('sheets')
         } else {
-          setPositions(mockPositions)
           setDataSource('mock')
-        }
-
-        // Historial (por ahora usa el primer comitente)
-        const miHistorial = misComitentes.length > 0
-          ? historial.filter(h => misComitentes.includes(h.comitente_number))
-          : []
-        if (miHistorial.length > 0) {
-          setHistory(miHistorial)
-        } else {
-          setHistory(mockHistory)
         }
       } catch (e) {
         console.error('Error loading sheets, using mock data:', e)
-        setPositions(mockPositions)
-        setHistory(mockHistory)
         setDataSource('mock')
       }
       setLoading(false)
     }
     loadData()
   }, [])
+
+  const switchCuenta = useCallback((comitente_number) => {
+    const cuenta = allCuentas.find(c => c.comitente_number === comitente_number)
+    if (cuenta) setSelectedCuenta(cuenta)
+  }, [allCuentas])
+
+  // Datos filtrados para la cuenta seleccionada
+  const user = selectedCuenta
+    ? {
+        ...CURRENT_USER,
+        full_name: selectedCuenta.full_name,
+        comitente_number: selectedCuenta.comitente_number,
+      }
+    : CURRENT_USER
+
+  const positions = selectedCuenta
+    ? allPositions.filter(p => p.comitente_number === selectedCuenta.comitente_number)
+    : dataSource === 'mock' ? mockPositions : []
+
+  const history = selectedCuenta
+    ? allHistory.filter(h => h.comitente_number === selectedCuenta.comitente_number)
+    : dataSource === 'mock' ? mockHistory : []
 
   return (
     <DataContext.Provider value={{
@@ -91,6 +84,9 @@ export function DataProvider({ children }) {
       tiposCambio,
       loading,
       dataSource,
+      allCuentas,
+      selectedCuenta,
+      switchCuenta,
     }}>
       {children}
     </DataContext.Provider>
