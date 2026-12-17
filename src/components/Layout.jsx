@@ -36,7 +36,7 @@ function SidebarLink({ to, icon: Icon, label, collapsed, onClick }) {
       }
       title={collapsed ? label : undefined}
     >
-      <Icon size={18} strokeWidth={1.5} className="shrink-0" />
+      <Icon size={collapsed ? 22 : 18} strokeWidth={1.5} className="shrink-0" />
       {!collapsed && <span>{label}</span>}
     </NavLink>
   )
@@ -74,20 +74,20 @@ export default function Layout() {
         style={{ width: collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED }}
       >
         {/* Logo */}
-        <div className={`shrink-0 transition-all duration-300 ${collapsed ? 'px-2 py-6' : 'px-6 py-7 pb-3'}`}>
+        <div className={`shrink-0 transition-all duration-300 ${collapsed ? 'px-2 pt-6 pb-8' : 'px-6 pt-7 pb-3'}`}>
           {collapsed ? (
             <div className="text-center">
-              <p className="font-serif italic text-crema text-2xl leading-none">B</p>
-              <p className="text-crema/40 text-[6px] tracking-[0.15em] uppercase font-mono mt-1 leading-none">Inv.</p>
+              <p className="font-serif italic text-crema text-4xl leading-none">B</p>
+              <div className="h-px w-6 bg-crema/30 mx-auto mt-2" />
             </div>
           ) : (
             <>
-              <h1 className="font-serif italic text-crema text-3xl tracking-tight leading-none">
+              <h1 className="font-serif italic text-crema text-4xl tracking-tight leading-none">
                 Bambú
               </h1>
-              <div className="flex items-center gap-2 mt-1">
+              <div className="flex items-center gap-2 mt-2">
                 <div className="h-px flex-1 bg-crema/30" />
-                <span className="text-crema/60 text-[10px] tracking-[0.22em] uppercase font-mono">
+                <span className="text-crema/60 text-xs tracking-[0.22em] uppercase font-mono">
                   Inversiones
                 </span>
               </div>
@@ -97,7 +97,7 @@ export default function Layout() {
 
         {/* User info */}
         {!collapsed && (
-          <div className="px-6 py-4 mb-2 shrink-0">
+          <div className="px-6 py-4 mb-4 shrink-0 border-b border-crema/10">
             <p className="text-crema/90 text-sm font-medium truncate">
               {CURRENT_USER.full_name}
             </p>
@@ -108,9 +108,9 @@ export default function Layout() {
         )}
 
         {/* Nav links */}
-        <nav className={`flex-1 flex flex-col justify-center space-y-3 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-2' : 'px-3'}`}>
+        <nav className={`flex-1 space-y-2 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-2 pt-2' : 'px-3 pt-1'}`}>
           {!collapsed && (
-            <p className="px-4 pb-1 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
+            <p className="px-4 pb-2 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
               Mi cuenta
             </p>
           )}
@@ -187,7 +187,7 @@ export default function Layout() {
           <div className="w-8" />
         </header>
 
-        <div className="p-5 lg:p-8 xl:p-10 max-w-5xl">
+        <div className="p-5 lg:p-8 xl:p-10 max-w-5xl mx-auto w-full">
           <Outlet />
         </div>
       </main>
