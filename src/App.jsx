@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { DataProvider } from './context/DataContext'
 import Layout from './components/Layout'
 import Dashboard from './pages/Dashboard'
 import Cartera from './pages/Cartera'
@@ -8,6 +9,7 @@ import Reportes from './pages/Reportes'
 
 function App() {
   return (
+    <DataProvider>
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
@@ -20,6 +22,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
+    </DataProvider>
   )
 }
 

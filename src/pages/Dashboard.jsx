@@ -6,20 +6,22 @@ import {
 import { Briefcase, TrendingUp, FileText, Send, ArrowRight } from 'lucide-react'
 import StatCard from '../components/StatCard'
 import StatusBadge from '../components/StatusBadge'
-import { CURRENT_USER, mockPositions, mockHistory, mockRequests, mockReports } from '../lib/mockData'
+import { useData } from '../context/DataContext'
 import { formatCurrency, formatDateShort } from '../lib/utils'
 
 export default function Dashboard() {
+  const { user, positions, history, requests, reports } = useData()
+
   const totalARS = useMemo(
-    () => mockPositions.filter(p => p.moneda === 'ARS').reduce((s, p) => s + p.valor_actual, 0),
-    []
+    () => positions.filter(p => p.moneda === 'ARS').reduce((s, p) => s + p.valor_actual, 0),
+    [positions]
   )
   const totalUSD = useMemo(
-    () => mockPositions.filter(p => p.moneda === 'USD').reduce((s, p) => s + p.valor_actual, 0),
-    []
+    () => positions.filter(p => p.moneda === 'USD').reduce((s, p) => s + p.valor_actual, 0),
+    [positions]
   )
 
-  const last30 = useMemo(() => mockHistory.slice(-30), [])
+  const last30 = useMemo(() => history.slice(-30), [history])
   const rendimiento30d = useMemo(() => {
     if (last30.length < 2) return 0
     const first = last30[0].valor_total_usd
@@ -27,7 +29,7 @@ export default function Dashboard() {
     return ((last - first) / first) * 100
   }, [last30])
 
-  const last7 = mockHistory.slice(-7)
+  const last7 = history.slice(-7)
   const rendimiento7d = useMemo(() => {
     if (last7.length < 2) return 0
     const first = last7[0].valor_total_usd
@@ -40,17 +42,17 @@ export default function Dashboard() {
     usd: h.valor_total_usd,
   }))
 
-  const latestReport = mockReports[0]
+  const latestReport = reports[0]
 
   return (
     <div>
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
         <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">
-          Buen dia, {CURRENT_USER.full_name.split(' ')[0]}
+          Buen dia, {user.full_name.split(' ')[0]}
         </h1>
         <p className="text-piedra text-sm mt-1">
-          Resumen al {formatDateShort(mockPositions[0]?.fecha_actualizacion)}
+          Resumen al {formatDateShort(positions[0]?.fecha_actualizacion)}
         </p>
       </div>
 
@@ -193,7 +195,7 @@ export default function Dashboard() {
             </Link>
           </div>
           <div className="space-y-2">
-            {mockRequests.slice(0, 3).map((req) => (
+            {requests.slice(0, 3).map((req) => (
               <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-crema">
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-tinta capitalize">{req.tipo}</p>

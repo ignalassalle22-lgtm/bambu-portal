@@ -3,7 +3,7 @@ import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
 } from 'recharts'
 import { TrendingUp, TrendingDown } from 'lucide-react'
-import { mockHistory, mockPositions } from '../lib/mockData'
+import { useData } from '../context/DataContext'
 import { formatCurrency, formatPercent } from '../lib/utils'
 
 const PERIODS = [
@@ -16,17 +16,18 @@ const PERIODS = [
 ]
 
 export default function Rendimientos() {
+  const { positions, history } = useData()
   const [period, setPeriod] = useState('30d')
   const [currency, setCurrency] = useState('usd')
 
   const filteredHistory = useMemo(() => {
     const sel = PERIODS.find(p => p.key === period)
-    if (period === 'all') return mockHistory
+    if (period === 'all') return history
     if (period === 'ytd') {
       const yearStart = new Date().getFullYear() + '-01-01'
-      return mockHistory.filter(h => h.fecha >= yearStart)
+      return history.filter(h => h.fecha >= yearStart)
     }
-    return mockHistory.slice(-(sel?.days || 30))
+    return history.slice(-(sel?.days || 30))
   }, [period])
 
   const chartData = useMemo(() => {
@@ -52,7 +53,7 @@ export default function Rendimientos() {
 
   // Rendimiento por especie (simulado a partir de precio compra vs actual)
   const especieRendimientos = useMemo(() => {
-    return mockPositions
+    return positions
       .filter(p => p.precio_compra && p.precio_compra > 0)
       .map(p => ({
         ...p,

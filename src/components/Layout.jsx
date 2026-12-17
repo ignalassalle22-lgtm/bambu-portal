@@ -11,7 +11,7 @@ import {
   X,
   User,
 } from 'lucide-react'
-import { CURRENT_USER } from '../lib/mockData'
+import { useData } from '../context/DataContext'
 
 const clientLinks = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
@@ -48,6 +48,7 @@ const SIDEBAR_COLLAPSED = 64
 const SIDEBAR_EXPANDED = 220
 
 export default function Layout() {
+  const { user } = useData()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [hovered, setHovered] = useState(false)
   const closeMobile = () => setMobileOpen(false)
@@ -137,10 +138,10 @@ export default function Layout() {
               </div>
               <div className="min-w-0">
                 <p className="text-crema/90 text-sm font-medium truncate">
-                  {CURRENT_USER.full_name}
+                  {user.full_name}
                 </p>
                 <p className="text-crema/50 text-[11px] font-mono tracking-wider">
-                  N° {CURRENT_USER.comitente_number}
+                  N° {user.comitente_number}
                 </p>
               </div>
             </div>
@@ -194,10 +195,10 @@ export default function Layout() {
             </div>
             <div className="min-w-0">
               <p className="text-crema/90 text-sm font-medium truncate">
-                {CURRENT_USER.full_name}
+                {user.full_name}
               </p>
               <p className="text-crema/50 text-[11px] font-mono tracking-wider">
-                N° {CURRENT_USER.comitente_number}
+                N° {user.comitente_number}
               </p>
             </div>
           </div>

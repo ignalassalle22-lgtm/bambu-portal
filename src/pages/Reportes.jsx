@@ -1,15 +1,16 @@
 import { FileText, Download, Calendar } from 'lucide-react'
-import { mockReports } from '../lib/mockData'
+import { useData } from '../context/DataContext'
 import { formatDate, formatDateShort } from '../lib/utils'
 
 export default function Reportes() {
+  const { reports } = useData()
   const handleDownload = (report) => {
     // En produccion: Supabase Storage signed URL
     alert(`Descargando: ${report.titulo}\n\nEn produccion esto descarga el PDF desde Supabase Storage.`)
   }
 
   // Agrupar por mes
-  const grouped = mockReports.reduce((acc, r) => {
+  const grouped = reports.reduce((acc, r) => {
     const month = r.fecha.slice(0, 7) // YYYY-MM
     if (!acc[month]) acc[month] = []
     acc[month].push(r)
@@ -65,7 +66,7 @@ export default function Reportes() {
         )
       })}
 
-      {mockReports.length === 0 && (
+      {reports.length === 0 && (
         <div className="bg-white/60 rounded-2xl border border-hueso/50 p-12 text-center">
           <FileText size={40} className="text-piedra/40 mx-auto mb-3" />
           <p className="text-piedra">No hay reportes disponibles todavia</p>

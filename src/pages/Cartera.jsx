@@ -1,17 +1,18 @@
 import { useState, useMemo } from 'react'
 import { Filter } from 'lucide-react'
-import { mockPositions } from '../lib/mockData'
+import { useData } from '../context/DataContext'
 import { formatCurrency, formatNumber, formatPercent, formatDateShort } from '../lib/utils'
 
 const TIPOS = ['todos', 'accion', 'bono', 'cedear', 'fci', 'caucion']
 const MONEDAS = ['todas', 'ARS', 'USD']
 
 export default function Cartera() {
+  const { positions } = useData()
   const [filterTipo, setFilterTipo] = useState('todos')
   const [filterMoneda, setFilterMoneda] = useState('todas')
 
   const filtered = useMemo(() => {
-    return mockPositions.filter(p => {
+    return positions.filter(p => {
       if (filterTipo !== 'todos' && p.tipo !== filterTipo) return false
       if (filterMoneda !== 'todas' && p.moneda !== filterMoneda) return false
       return true
@@ -24,7 +25,7 @@ export default function Cartera() {
     return { ars, usd }
   }, [filtered])
 
-  const fechaActualizacion = mockPositions[0]?.fecha_actualizacion
+  const fechaActualizacion = positions[0]?.fecha_actualizacion
 
   return (
     <div>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Send, Plus, Clock, MessageCircle } from 'lucide-react'
 import StatusBadge from '../components/StatusBadge'
-import { CURRENT_USER, mockRequests } from '../lib/mockData'
+import { useData } from '../context/DataContext'
 import { formatCurrency, formatDateShort } from '../lib/utils'
 
 const TIPOS = [
@@ -11,7 +11,8 @@ const TIPOS = [
 ]
 
 export default function Solicitudes() {
-  const [requests, setRequests] = useState(mockRequests)
+  const { user, requests: initialRequests } = useData()
+  const [requests, setRequests] = useState(initialRequests)
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState({
     tipo: 'retiro',
@@ -25,8 +26,8 @@ export default function Solicitudes() {
     e.preventDefault()
     const newReq = {
       id: `r-${Date.now()}`,
-      comitente_number: CURRENT_USER.comitente_number,
-      user_id: CURRENT_USER.id,
+      comitente_number: user.comitente_number,
+      user_id: user.id,
       tipo: form.tipo,
       monto: form.monto ? parseFloat(form.monto) : null,
       moneda: form.tipo !== 'consulta' ? form.moneda : null,
