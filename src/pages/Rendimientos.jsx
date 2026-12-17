@@ -28,7 +28,7 @@ export default function Rendimientos() {
       return history.filter(h => h.fecha >= yearStart)
     }
     return history.slice(-(sel?.days || 30))
-  }, [period])
+  }, [period, history])
 
   const chartData = useMemo(() => {
     return filteredHistory.map(h => ({
@@ -61,7 +61,7 @@ export default function Rendimientos() {
         ganancia: (p.precio_actual - p.precio_compra) * p.cantidad,
       }))
       .sort((a, b) => b.rendimiento_pct - a.rendimiento_pct)
-  }, [])
+  }, [positions])
 
   return (
     <div>

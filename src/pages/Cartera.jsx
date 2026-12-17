@@ -4,29 +4,46 @@ import { useData } from '../context/DataContext'
 import { formatCurrency, formatNumber, formatPercent, formatDateShort } from '../lib/utils'
 
 const TIPOS = ['todos', 'accion', 'bono', 'cedear', 'fci', 'caucion']
-const MONEDAS = ['todas', 'ARS', 'USD']
+const MONEDAS_VIEW = [
+  { key: 'ARS', label: 'ARS' },
+  { key: 'USD_MEP', label: 'USD MEP' },
+  { key: 'USD_CABLE', label: 'USD Cable' },
+]
 
 export default function Cartera() {
   const { positions, tiposCambio } = useData()
   const [filterTipo, setFilterTipo] = useState('todos')
-  const [filterMoneda, setFilterMoneda] = useState('todas')
+  const [viewMoneda, setViewMoneda] = useState('ARS')
 
   const filtered = useMemo(() => {
     return positions.filter(p => {
       if (filterTipo !== 'todos' && p.tipo !== filterTipo) return false
-      if (filterMoneda !== 'todas' && p.moneda !== filterMoneda) return false
       return true
     })
-  }, [filterTipo, filterMoneda])
+  }, [positions, filterTipo])
 
-  const totals = useMemo(() => {
-    const arsRaw = filtered.filter(p => p.moneda === 'ARS').reduce((s, p) => s + p.valor_actual, 0)
-    const usdRaw = filtered.filter(p => p.moneda === 'USD').reduce((s, p) => s + p.valor_actual, 0)
-    const ars = arsRaw + (tiposCambio.usd_mep > 0 ? usdRaw * tiposCambio.usd_mep : 0)
-    const usdMep = tiposCambio.usd_mep > 0 ? arsRaw / tiposCambio.usd_mep + usdRaw : usdRaw
-    const usdCable = tiposCambio.usd_cable > 0 ? arsRaw / tiposCambio.usd_cable + usdRaw : usdRaw
-    return { ars, usdMep, usdCable }
-  }, [filtered, tiposCambio])
+  // Convertir valor a la moneda de visualizacion
+  function convertir(valor, monedaOrigen) {
+    if (viewMoneda === 'ARS') {
+      if (monedaOrigen === 'USD') return valor * (tiposCambio.usd_mep || 1)
+      return valor
+    }
+    if (viewMoneda === 'USD_MEP') {
+      if (monedaOrigen === 'ARS') return tiposCambio.usd_mep > 0 ? valor / tiposCambio.usd_mep : valor
+      return valor
+    }
+    if (viewMoneda === 'USD_CABLE') {
+      if (monedaOrigen === 'ARS') return tiposCambio.usd_cable > 0 ? valor / tiposCambio.usd_cable : valor
+      return valor
+    }
+    return valor
+  }
+
+  const displayCurrency = viewMoneda === 'ARS' ? 'ARS' : 'USD'
+
+  const total = useMemo(() => {
+    return filtered.reduce((s, p) => s + convertir(p.valor_actual, p.moneda), 0)
+  }, [filtered, viewMoneda, tiposCambio])
 
   const fechaActualizacion = positions[0]?.fecha_actualizacion
 
@@ -40,19 +57,13 @@ export default function Cartera() {
             Posiciones al {formatDateShort(fechaActualizacion)}
           </p>
         </div>
-        <div className="flex gap-3 font-mono text-sm">
-          <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
-            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>ARS</span>
-            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.ars, 'ARS')}</span>
-          </div>
-          <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
-            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>USD MEP</span>
-            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.usdMep, 'USD')}</span>
-          </div>
-          <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
-            <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block' }}>USD Cable</span>
-            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.usdCable, 'USD')}</span>
-          </div>
+        <div className="bg-white/60 rounded-xl px-4 py-2 border border-hueso/50">
+          <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block', fontFamily: 'IBM Plex Mono' }}>
+            Total {MONEDAS_VIEW.find(m => m.key === viewMoneda)?.label}
+          </span>
+          <span className="text-tinta font-semibold text-sm font-mono">
+            {formatCurrency(total, displayCurrency)}
+          </span>
         </div>
       </div>
 
@@ -76,17 +87,17 @@ export default function Cartera() {
         </div>
         <div className="h-4 w-px bg-hueso/60" />
         <div className="flex gap-1.5">
-          {MONEDAS.map(m => (
+          {MONEDAS_VIEW.map(m => (
             <button
-              key={m}
-              onClick={() => setFilterMoneda(m)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                filterMoneda === m
+              key={m.key}
+              onClick={() => setViewMoneda(m.key)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
+                viewMoneda === m.key
                   ? 'bg-bosque text-crema'
                   : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
               }`}
             >
-              {m === 'todas' ? 'Todas' : m}
+              {m.label}
             </button>
           ))}
         </div>
@@ -110,6 +121,7 @@ export default function Cartera() {
               const variacion = pos.precio_compra
                 ? ((pos.precio_actual - pos.precio_compra) / pos.precio_compra) * 100
                 : null
+              const valorConvertido = convertir(pos.valor_actual, pos.moneda)
               return (
                 <tr
                   key={pos.id}
@@ -136,8 +148,7 @@ export default function Cartera() {
                   <td className="px-3 py-3 font-mono text-right text-piedra hidden md:table-cell">{formatNumber(pos.precio_compra)}</td>
                   <td className="px-3 py-3 font-mono text-right text-tinta">{formatNumber(pos.precio_actual)}</td>
                   <td className="px-4 py-3 font-mono text-right text-tinta font-medium">
-                    <span style={{ fontSize: 10, color: '#8A8478', marginRight: 4 }}>{pos.moneda}</span>
-                    {formatNumber(pos.valor_actual, 0)}
+                    {formatNumber(valorConvertido, 0)}
                   </td>
                 </tr>
               )
