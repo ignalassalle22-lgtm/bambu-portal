@@ -45,7 +45,7 @@ export default function Solicitudes() {
 
   return (
     <div>
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-8">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Solicitudes</h1>
           <p className="text-piedra text-sm mt-1">Retiros, depositos y consultas</p>
@@ -61,7 +61,7 @@ export default function Solicitudes() {
 
       {/* Form */}
       {showForm && (
-        <div className="bg-white/60 rounded-2xl border border-hueso/50 p-5 mb-6 overflow-hidden">
+        <div className="bg-white/60 rounded-2xl border border-hueso/50 p-5 mb-8 overflow-hidden">
           {submitted ? (
             <div className="text-center py-8">
               <div className="w-14 h-14 rounded-full bg-salvia-100 flex items-center justify-center mx-auto mb-3">

@@ -29,7 +29,7 @@ export default function Cartera() {
   return (
     <div>
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
         <div>
           <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Cartera</h1>
           <p className="text-piedra text-sm mt-1">
@@ -49,7 +49,7 @@ export default function Cartera() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-2 mb-5">
+      <div className="flex flex-wrap items-center gap-2 mb-8">
         <Filter size={14} className="text-piedra" />
         <div className="flex flex-wrap gap-1.5">
           {TIPOS.map(t => (
