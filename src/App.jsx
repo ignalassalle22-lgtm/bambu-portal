@@ -5,11 +5,6 @@ import Cartera from './pages/Cartera'
 import Rendimientos from './pages/Rendimientos'
 import Solicitudes from './pages/Solicitudes'
 import Reportes from './pages/Reportes'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import AdminUsers from './pages/admin/AdminUsers'
-import AdminSync from './pages/admin/AdminSync'
-import AdminReports from './pages/admin/AdminReports'
-import AdminRequests from './pages/admin/AdminRequests'
 
 function App() {
   return (
@@ -21,11 +16,6 @@ function App() {
           <Route path="rendimientos" element={<Rendimientos />} />
           <Route path="solicitudes" element={<Solicitudes />} />
           <Route path="reportes" element={<Reportes />} />
-          <Route path="admin" element={<AdminDashboard />} />
-          <Route path="admin/usuarios" element={<AdminUsers />} />
-          <Route path="admin/sync" element={<AdminSync />} />
-          <Route path="admin/reportes" element={<AdminReports />} />
-          <Route path="admin/solicitudes" element={<AdminRequests />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

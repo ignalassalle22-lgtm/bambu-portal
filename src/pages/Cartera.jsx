@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { Briefcase, Filter } from 'lucide-react'
+import { Filter } from 'lucide-react'
 import { mockPositions } from '../lib/mockData'
 import { formatCurrency, formatNumber, formatPercent, formatDateShort } from '../lib/utils'
 
@@ -31,32 +31,32 @@ export default function Cartera() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-semibold text-bosque tracking-tight">Cartera</h1>
+          <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Cartera</h1>
           <p className="text-piedra text-sm mt-1">
-            Posiciones actualizadas al {formatDateShort(fechaActualizacion)}
+            Posiciones al {formatDateShort(fechaActualizacion)}
           </p>
         </div>
-        <div className="flex gap-4 font-mono text-sm">
-          <div className="bg-white/60 rounded-xl px-4 py-2 border border-hueso/50">
-            <span className="text-piedra text-[10px] tracking-[0.22em] uppercase block">Total ARS</span>
-            <span className="text-tinta font-semibold">{formatCurrency(totals.ars, 'ARS')}</span>
+        <div className="flex gap-3 font-mono text-sm">
+          <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
+            <span className="text-piedra text-[10px] tracking-[0.18em] uppercase block">ARS</span>
+            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.ars, 'ARS')}</span>
           </div>
-          <div className="bg-white/60 rounded-xl px-4 py-2 border border-hueso/50">
-            <span className="text-piedra text-[10px] tracking-[0.22em] uppercase block">Total USD</span>
-            <span className="text-tinta font-semibold">{formatCurrency(totals.usd, 'USD')}</span>
+          <div className="bg-white/60 rounded-xl px-3 py-2 border border-hueso/50">
+            <span className="text-piedra text-[10px] tracking-[0.18em] uppercase block">USD</span>
+            <span className="text-tinta font-semibold text-sm">{formatCurrency(totals.usd, 'USD')}</span>
           </div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 mb-6">
-        <Filter size={16} className="text-piedra" />
-        <div className="flex gap-1.5">
+      <div className="flex flex-wrap items-center gap-2 mb-5">
+        <Filter size={14} className="text-piedra" />
+        <div className="flex flex-wrap gap-1.5">
           {TIPOS.map(t => (
             <button
               key={t}
               onClick={() => setFilterTipo(t)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors capitalize ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors capitalize ${
                 filterTipo === t
                   ? 'bg-bosque text-crema'
                   : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
@@ -72,7 +72,7 @@ export default function Cartera() {
             <button
               key={m}
               onClick={() => setFilterMoneda(m)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
                 filterMoneda === m
                   ? 'bg-bosque text-crema'
                   : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
@@ -89,13 +89,12 @@ export default function Cartera() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-hueso/40">
-              <th className="text-left px-5 py-3.5 text-[10px] tracking-[0.22em] uppercase text-piedra font-mono font-medium">Especie</th>
-              <th className="text-left px-3 py-3.5 text-[10px] tracking-[0.22em] uppercase text-piedra font-mono font-medium">Ticker</th>
-              <th className="text-right px-3 py-3.5 text-[10px] tracking-[0.22em] uppercase text-piedra font-mono font-medium">Cantidad</th>
-              <th className="text-right px-3 py-3.5 text-[10px] tracking-[0.22em] uppercase text-piedra font-mono font-medium hidden md:table-cell">P. Compra</th>
-              <th className="text-right px-3 py-3.5 text-[10px] tracking-[0.22em] uppercase text-piedra font-mono font-medium">P. Actual</th>
-              <th className="text-right px-3 py-3.5 text-[10px] tracking-[0.22em] uppercase text-piedra font-mono font-medium">Valor</th>
-              <th className="text-right px-5 py-3.5 text-[10px] tracking-[0.22em] uppercase text-piedra font-mono font-medium">Var. %</th>
+              <th className="text-left px-4 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Ticker</th>
+              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Var. %</th>
+              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Cantidad</th>
+              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium hidden md:table-cell">P. Compra</th>
+              <th className="text-right px-3 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">P. Actual</th>
+              <th className="text-right px-4 py-3 text-[10px] tracking-[0.18em] uppercase text-piedra font-mono font-medium">Valor</th>
             </tr>
           </thead>
           <tbody>
@@ -110,23 +109,13 @@ export default function Cartera() {
                     i === filtered.length - 1 ? 'border-b-0' : ''
                   }`}
                 >
-                  <td className="px-5 py-3.5">
-                    <div>
-                      <span className="font-medium text-tinta">{pos.especie}</span>
-                      <span className="ml-2 text-[10px] tracking-[0.15em] uppercase text-piedra font-mono bg-crema-200/60 px-1.5 py-0.5 rounded">
-                        {pos.tipo === 'fci' ? 'FCI' : pos.tipo}
-                      </span>
-                    </div>
+                  <td className="px-4 py-3">
+                    <span className="font-mono font-semibold text-tinta">{pos.ticker}</span>
+                    <span className="ml-2 text-[9px] tracking-[0.12em] uppercase text-piedra font-mono bg-crema-200/60 px-1.5 py-0.5 rounded">
+                      {pos.tipo === 'fci' ? 'FCI' : pos.tipo}
+                    </span>
                   </td>
-                  <td className="px-3 py-3.5 font-mono text-tinta font-medium">{pos.ticker}</td>
-                  <td className="px-3 py-3.5 font-mono text-right text-tinta">{formatNumber(pos.cantidad, pos.cantidad % 1 !== 0 ? 2 : 0)}</td>
-                  <td className="px-3 py-3.5 font-mono text-right text-piedra hidden md:table-cell">{formatNumber(pos.precio_compra)}</td>
-                  <td className="px-3 py-3.5 font-mono text-right text-tinta">{formatNumber(pos.precio_actual)}</td>
-                  <td className="px-3 py-3.5 font-mono text-right text-tinta font-medium">
-                    <span className="text-[10px] text-piedra mr-1">{pos.moneda}</span>
-                    {formatNumber(pos.valor_actual, 0)}
-                  </td>
-                  <td className={`px-5 py-3.5 font-mono text-right font-medium ${
+                  <td className={`px-3 py-3 font-mono text-right font-semibold ${
                     variacion == null
                       ? 'text-piedra'
                       : variacion >= 0
@@ -134,6 +123,13 @@ export default function Cartera() {
                       : 'text-terracota'
                   }`}>
                     {variacion != null ? formatPercent(variacion) : '-'}
+                  </td>
+                  <td className="px-3 py-3 font-mono text-right text-tinta">{formatNumber(pos.cantidad, pos.cantidad % 1 !== 0 ? 2 : 0)}</td>
+                  <td className="px-3 py-3 font-mono text-right text-piedra hidden md:table-cell">{formatNumber(pos.precio_compra)}</td>
+                  <td className="px-3 py-3 font-mono text-right text-tinta">{formatNumber(pos.precio_actual)}</td>
+                  <td className="px-4 py-3 font-mono text-right text-tinta font-medium">
+                    <span className="text-[10px] text-piedra mr-1">{pos.moneda}</span>
+                    {formatNumber(pos.valor_actual, 0)}
                   </td>
                 </tr>
               )

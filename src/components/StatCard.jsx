@@ -5,29 +5,29 @@ export default function StatCard({ label, value, change, subtitle, icon: Icon })
   const isNeutral = change === 0 || change == null
 
   return (
-    <div className="bg-white/60 rounded-2xl p-5 border border-hueso/50">
-      <div className="flex items-start justify-between mb-3">
-        <span className="text-[10px] tracking-[0.22em] uppercase text-piedra font-mono">
+    <div className="bg-white/60 rounded-2xl p-4 border border-hueso/50 overflow-hidden">
+      <div className="flex items-start justify-between mb-2">
+        <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-piedra font-mono leading-tight">
           {label}
         </span>
         {Icon && (
-          <Icon size={18} className="text-piedra" strokeWidth={1.5} />
+          <Icon size={16} className="text-piedra shrink-0" strokeWidth={1.5} />
         )}
       </div>
-      <p className="text-2xl font-semibold font-mono text-tinta tracking-tight">
+      <p className="text-lg sm:text-xl font-semibold font-mono text-tinta tracking-tight truncate">
         {value}
       </p>
       {change != null && (
-        <div className="flex items-center gap-1.5 mt-2">
+        <div className="flex items-center gap-1 mt-1.5">
           {isNeutral ? (
-            <Minus size={14} className="text-piedra" />
+            <Minus size={12} className="text-piedra shrink-0" />
           ) : isPositive ? (
-            <TrendingUp size={14} className="text-salvia-600" />
+            <TrendingUp size={12} className="text-salvia-600 shrink-0" />
           ) : (
-            <TrendingDown size={14} className="text-terracota" />
+            <TrendingDown size={12} className="text-terracota shrink-0" />
           )}
           <span
-            className={`text-sm font-mono font-medium ${
+            className={`text-xs font-mono font-medium ${
               isNeutral
                 ? 'text-piedra'
                 : isPositive
@@ -38,7 +38,7 @@ export default function StatCard({ label, value, change, subtitle, icon: Icon })
             {isNeutral ? '0.00%' : `${isPositive ? '+' : ''}${change.toFixed(2)}%`}
           </span>
           {subtitle && (
-            <span className="text-xs text-piedra ml-1">{subtitle}</span>
+            <span className="text-[10px] text-piedra">{subtitle}</span>
           )}
         </div>
       )}

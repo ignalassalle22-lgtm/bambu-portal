@@ -65,7 +65,7 @@ export default function Rendimientos() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-3xl font-semibold text-bosque tracking-tight">Rendimientos</h1>
+        <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">Rendimientos</h1>
         <p className="text-piedra text-sm mt-1">Evolucion y performance de tu cartera</p>
       </div>
 
@@ -111,29 +111,29 @@ export default function Rendimientos() {
       </div>
 
       {/* Rendimiento summary */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50">
-          <span className="text-[10px] tracking-[0.22em] uppercase text-piedra font-mono">
-            Rendimiento del periodo
+      <div className="grid grid-cols-2 gap-3 mb-6">
+        <div className="bg-white/60 rounded-2xl p-4 sm:p-5 border border-hueso/50 overflow-hidden">
+          <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-piedra font-mono">
+            Rendimiento
           </span>
-          <div className="flex items-center gap-3 mt-2">
+          <div className="flex items-center gap-2 mt-2">
             {isPositive ? (
-              <TrendingUp size={28} className="text-salvia-600" />
+              <TrendingUp size={22} className="text-salvia-600 shrink-0" />
             ) : (
-              <TrendingDown size={28} className="text-terracota" />
+              <TrendingDown size={22} className="text-terracota shrink-0" />
             )}
-            <span className={`text-4xl font-mono font-semibold tracking-tight ${
+            <span className={`text-2xl sm:text-3xl font-mono font-semibold tracking-tight truncate ${
               isPositive ? 'text-salvia-600' : 'text-terracota'
             }`}>
               {formatPercent(rendimiento.pct)}
             </span>
           </div>
         </div>
-        <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50">
-          <span className="text-[10px] tracking-[0.22em] uppercase text-piedra font-mono">
+        <div className="bg-white/60 rounded-2xl p-4 sm:p-5 border border-hueso/50 overflow-hidden">
+          <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-piedra font-mono">
             Ganancia / Perdida
           </span>
-          <p className={`text-4xl font-mono font-semibold tracking-tight mt-2 ${
+          <p className={`text-xl sm:text-2xl font-mono font-semibold tracking-tight mt-2 truncate ${
             isPositive ? 'text-salvia-600' : 'text-terracota'
           }`}>
             {formatCurrency(rendimiento.abs, currency === 'usd' ? 'USD' : 'ARS')}
@@ -142,12 +142,13 @@ export default function Rendimientos() {
       </div>
 
       {/* Chart */}
-      <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50 mb-8">
-        <h2 className="text-lg font-semibold text-bosque mb-1">Evolucion del valor</h2>
-        <p className="text-xs text-piedra font-mono tracking-wider uppercase mb-4">
+      <div className="bg-white/60 rounded-2xl p-4 sm:p-6 border border-hueso/50 mb-6">
+        <h2 className="text-base sm:text-lg font-semibold text-bosque mb-1">Evolucion del valor</h2>
+        <p className="text-[10px] text-piedra font-mono tracking-wider uppercase mb-4">
           {currency.toUpperCase()} · {PERIODS.find(p => p.key === period)?.label}
         </p>
-        <ResponsiveContainer width="100%" height={340}>
+        <div className="-ml-2">
+        <ResponsiveContainer width="100%" height={300}>
           <AreaChart data={chartData}>
             <defs>
               <linearGradient id="gradientRend" x1="0" y1="0" x2="0" y2="1">
@@ -197,20 +198,21 @@ export default function Rendimientos() {
             />
           </AreaChart>
         </ResponsiveContainer>
+        </div>
       </div>
 
       {/* Rendimiento por especie */}
       <div className="bg-white/60 rounded-2xl border border-hueso/50 overflow-hidden">
-        <div className="px-6 py-4 border-b border-hueso/30">
-          <h2 className="text-lg font-semibold text-bosque">Rendimiento por especie</h2>
+        <div className="px-5 py-3 border-b border-hueso/30">
+          <h2 className="text-base sm:text-lg font-semibold text-bosque">Rendimiento por especie</h2>
           <p className="text-xs text-piedra mt-0.5">Variacion desde precio de compra</p>
         </div>
         <div className="divide-y divide-hueso/20">
           {especieRendimientos.map(esp => (
-            <div key={esp.id} className="flex items-center justify-between px-6 py-3.5 hover:bg-salvia-50/40 transition-colors">
+            <div key={esp.id} className="flex items-center justify-between px-5 py-3 hover:bg-salvia-50/40 transition-colors">
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium text-tinta">{esp.especie}</p>
-                <p className="text-xs text-piedra font-mono">{esp.ticker} · {esp.moneda}</p>
+                <p className="text-sm font-mono font-semibold text-tinta">{esp.ticker}</p>
+                <p className="text-xs text-piedra font-mono">{esp.moneda}</p>
               </div>
               <div className="text-right ml-4">
                 <p className={`text-sm font-mono font-semibold ${

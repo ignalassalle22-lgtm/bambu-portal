@@ -36,27 +36,26 @@ export default function Dashboard() {
   }, [last7])
 
   const chartData = last30.map(h => ({
-    fecha: h.fecha.slice(5), // MM-DD
+    fecha: h.fecha.slice(5),
     usd: h.valor_total_usd,
   }))
 
-  const pendingRequests = mockRequests.filter(r => r.estado === 'pendiente' || r.estado === 'en_proceso')
   const latestReport = mockReports[0]
 
   return (
     <div>
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-semibold text-bosque tracking-tight">
+      <div className="mb-6">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-bosque tracking-tight">
           Buen dia, {CURRENT_USER.full_name.split(' ')[0]}
         </h1>
-        <p className="text-piedra mt-1">
-          Resumen de tu cartera al {formatDateShort(mockPositions[0]?.fecha_actualizacion)}
+        <p className="text-piedra text-sm mt-1">
+          Resumen al {formatDateShort(mockPositions[0]?.fecha_actualizacion)}
         </p>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
         <StatCard
           label="Cartera ARS"
           value={formatCurrency(totalARS, 'ARS')}
@@ -68,143 +67,142 @@ export default function Dashboard() {
           icon={Briefcase}
         />
         <StatCard
-          label="Rend. 7 dias"
+          label="Rend. 7D"
           value={`${rendimiento7d >= 0 ? '+' : ''}${rendimiento7d.toFixed(2)}%`}
           change={rendimiento7d}
-          subtitle="en USD"
+          subtitle="USD"
           icon={TrendingUp}
         />
         <StatCard
-          label="Rend. 30 dias"
+          label="Rend. 30D"
           value={`${rendimiento30d >= 0 ? '+' : ''}${rendimiento30d.toFixed(2)}%`}
           change={rendimiento30d}
-          subtitle="en USD"
+          subtitle="USD"
           icon={TrendingUp}
         />
       </div>
 
       {/* Chart */}
-      <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50 mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="text-lg font-semibold text-bosque">Evolucion de cartera</h2>
-            <p className="text-xs text-piedra font-mono tracking-wider uppercase">Ultimos 30 dias · USD</p>
+      <div className="bg-white/60 rounded-2xl p-4 sm:p-6 border border-hueso/50 mb-6">
+        <div className="flex items-center justify-between mb-4 gap-2">
+          <div className="min-w-0">
+            <h2 className="text-base sm:text-lg font-semibold text-bosque truncate">Evolucion de cartera</h2>
+            <p className="text-[10px] text-piedra font-mono tracking-wider uppercase">Ultimos 30 dias · USD</p>
           </div>
           <Link
             to="/rendimientos"
-            className="text-sm text-salvia-600 hover:text-bosque flex items-center gap-1 transition-colors"
+            className="text-xs sm:text-sm text-salvia-600 hover:text-bosque flex items-center gap-1 transition-colors shrink-0"
           >
-            Ver detalle <ArrowRight size={14} />
+            Detalle <ArrowRight size={14} />
           </Link>
         </div>
-        <ResponsiveContainer width="100%" height={260}>
-          <AreaChart data={chartData}>
-            <defs>
-              <linearGradient id="colorUsd" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#7A8A6E" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#7A8A6E" stopOpacity={0} />
-              </linearGradient>
-            </defs>
-            <XAxis
-              dataKey="fecha"
-              axisLine={false}
-              tickLine={false}
-              tick={{ fontSize: 11, fill: '#8A8478', fontFamily: 'IBM Plex Mono' }}
-              interval="preserveStartEnd"
-            />
-            <YAxis
-              axisLine={false}
-              tickLine={false}
-              tick={{ fontSize: 11, fill: '#8A8478', fontFamily: 'IBM Plex Mono' }}
-              tickFormatter={v => `$${(v / 1000).toFixed(0)}k`}
-              width={55}
-            />
-            <Tooltip
-              contentStyle={{
-                background: '#1F3A2B',
-                border: 'none',
-                borderRadius: 12,
-                color: '#F5EFE0',
-                fontFamily: 'IBM Plex Mono',
-                fontSize: 13,
-              }}
-              formatter={(value) => [`USD ${value.toLocaleString('es-AR', { minimumFractionDigits: 2 })}`, 'Valor']}
-              labelFormatter={(label) => label}
-            />
-            <Area
-              type="monotone"
-              dataKey="usd"
-              stroke="#1F3A2B"
-              strokeWidth={2}
-              fill="url(#colorUsd)"
-            />
-          </AreaChart>
-        </ResponsiveContainer>
+        <div className="-ml-2">
+          <ResponsiveContainer width="100%" height={220}>
+            <AreaChart data={chartData}>
+              <defs>
+                <linearGradient id="colorUsd" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#7A8A6E" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#7A8A6E" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <XAxis
+                dataKey="fecha"
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 10, fill: '#8A8478', fontFamily: 'IBM Plex Mono' }}
+                interval="preserveStartEnd"
+              />
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 10, fill: '#8A8478', fontFamily: 'IBM Plex Mono' }}
+                tickFormatter={v => `$${(v / 1000).toFixed(0)}k`}
+                width={48}
+              />
+              <Tooltip
+                contentStyle={{
+                  background: '#1F3A2B',
+                  border: 'none',
+                  borderRadius: 12,
+                  color: '#F5EFE0',
+                  fontFamily: 'IBM Plex Mono',
+                  fontSize: 12,
+                  padding: '8px 12px',
+                }}
+                formatter={(value) => [`USD ${value.toLocaleString('es-AR', { minimumFractionDigits: 2 })}`, 'Valor']}
+                labelFormatter={(label) => label}
+              />
+              <Area
+                type="monotone"
+                dataKey="usd"
+                stroke="#1F3A2B"
+                strokeWidth={2}
+                fill="url(#colorUsd)"
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
       </div>
 
       {/* Bottom row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Quick actions */}
-        <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50">
-          <h2 className="text-lg font-semibold text-bosque mb-4">Acceso rapido</h2>
-          <div className="space-y-3">
+        <div className="bg-white/60 rounded-2xl p-5 border border-hueso/50">
+          <h2 className="text-base font-semibold text-bosque mb-3">Acceso rapido</h2>
+          <div className="space-y-2">
             <Link
               to="/solicitudes"
               className="flex items-center gap-3 p-3 rounded-xl bg-crema hover:bg-hueso/30 transition-colors group"
             >
-              <div className="w-10 h-10 rounded-lg bg-salvia/15 flex items-center justify-center">
-                <Send size={18} className="text-salvia-600" />
+              <div className="w-9 h-9 rounded-lg bg-salvia/15 flex items-center justify-center shrink-0">
+                <Send size={16} className="text-salvia-600" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-tinta">Nueva solicitud</p>
                 <p className="text-xs text-piedra">Retiro, deposito o consulta</p>
               </div>
-              <ArrowRight size={16} className="text-piedra group-hover:text-bosque transition-colors" />
+              <ArrowRight size={14} className="text-piedra group-hover:text-bosque transition-colors shrink-0" />
             </Link>
             {latestReport && (
               <Link
                 to="/reportes"
                 className="flex items-center gap-3 p-3 rounded-xl bg-crema hover:bg-hueso/30 transition-colors group"
               >
-                <div className="w-10 h-10 rounded-lg bg-bosque/10 flex items-center justify-center">
-                  <FileText size={18} className="text-bosque" />
+                <div className="w-9 h-9 rounded-lg bg-bosque/10 flex items-center justify-center shrink-0">
+                  <FileText size={16} className="text-bosque" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-tinta">{latestReport.titulo}</p>
+                  <p className="text-sm font-medium text-tinta truncate">{latestReport.titulo}</p>
                   <p className="text-xs text-piedra">{formatDateShort(latestReport.fecha)}</p>
                 </div>
-                <ArrowRight size={16} className="text-piedra group-hover:text-bosque transition-colors" />
+                <ArrowRight size={14} className="text-piedra group-hover:text-bosque transition-colors shrink-0" />
               </Link>
             )}
           </div>
         </div>
 
         {/* Recent requests */}
-        <div className="bg-white/60 rounded-2xl p-6 border border-hueso/50">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-bosque">Solicitudes recientes</h2>
+        <div className="bg-white/60 rounded-2xl p-5 border border-hueso/50">
+          <div className="flex items-center justify-between mb-3 gap-2">
+            <h2 className="text-base font-semibold text-bosque">Solicitudes recientes</h2>
             <Link
               to="/solicitudes"
-              className="text-sm text-salvia-600 hover:text-bosque flex items-center gap-1 transition-colors"
+              className="text-xs text-salvia-600 hover:text-bosque flex items-center gap-1 transition-colors shrink-0"
             >
-              Ver todas <ArrowRight size={14} />
+              Ver todas <ArrowRight size={12} />
             </Link>
           </div>
-          {pendingRequests.length === 0 ? (
-            <p className="text-sm text-piedra py-4">No hay solicitudes pendientes</p>
-          ) : (
-            <div className="space-y-3">
-              {mockRequests.slice(0, 3).map((req) => (
-                <div key={req.id} className="flex items-center justify-between p-3 rounded-xl bg-crema">
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-tinta capitalize">{req.tipo}</p>
-                    <p className="text-xs text-piedra truncate">{req.descripcion}</p>
-                  </div>
-                  <StatusBadge status={req.estado} />
+          <div className="space-y-2">
+            {mockRequests.slice(0, 3).map((req) => (
+              <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-crema">
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-tinta capitalize">{req.tipo}</p>
+                  <p className="text-xs text-piedra truncate">{req.descripcion}</p>
                 </div>
-              ))}
-            </div>
-          )}
+                <StatusBadge status={req.estado} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </div>
