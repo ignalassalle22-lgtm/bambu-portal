@@ -176,6 +176,17 @@ export async function fetchTiposCambio() {
   }
 }
 
+export async function fetchReportes() {
+  try {
+    const res = await fetch('/reportes/index.json')
+    if (!res.ok) return []
+    return await res.json()
+  } catch (e) {
+    console.error('Error fetching reportes:', e)
+    return []
+  }
+}
+
 export async function fetchHistorial() {
   try {
     const res = await fetch(SHEETS.historial)

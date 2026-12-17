@@ -1,12 +1,21 @@
-import { FileText, Download, Calendar } from 'lucide-react'
+import { FileText, Download, Eye, Calendar } from 'lucide-react'
 import { useData } from '../context/DataContext'
-import { formatDate, formatDateShort } from '../lib/utils'
+import { formatDateShort } from '../lib/utils'
 
 export default function Reportes() {
   const { reports } = useData()
+
+  const handleView = (report) => {
+    window.open(`/reportes/${report.archivo}`, '_blank')
+  }
+
   const handleDownload = (report) => {
-    // En produccion: Supabase Storage signed URL
-    alert(`Descargando: ${report.titulo}\n\nEn produccion esto descarga el PDF desde Supabase Storage.`)
+    const a = document.createElement('a')
+    a.href = `/reportes/${report.archivo}`
+    a.download = report.archivo.split('/').pop()
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
   }
 
   // Agrupar por mes
@@ -32,13 +41,13 @@ export default function Reportes() {
 
         return (
           <div key={month} style={{ marginBottom: 32 }}>
-            <h2 style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', marginBottom: 12, paddingLeft: 4, textTransform: 'capitalize' }}>
-              {monthName} {year}
+            <h2 style={{ fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', marginBottom: 12, paddingLeft: 4 }}>
+              <span style={{ textTransform: 'capitalize' }}>{monthName}</span> {year}
             </h2>
             <div className="space-y-2">
-              {grouped[month].map(report => (
+              {grouped[month].map((report, i) => (
                 <div
-                  key={report.id}
+                  key={`${report.archivo}-${i}`}
                   className="bg-white/60 rounded-2xl border border-hueso/50 p-5 flex items-center gap-4 hover:bg-white/80 transition-colors group"
                 >
                   <div className="w-12 h-12 rounded-xl bg-terracota/10 flex items-center justify-center shrink-0">
@@ -49,16 +58,27 @@ export default function Reportes() {
                     <div className="flex items-center gap-2 mt-1">
                       <Calendar size={12} className="text-piedra" />
                       <span className="text-xs text-piedra font-mono">{formatDateShort(report.fecha)}</span>
-                      <span className="text-[10px] text-piedra/50 font-mono uppercase tracking-wider">PDF</span>
+                      <span style={{ fontSize: 10, color: 'rgba(138,132,120,0.5)', fontFamily: 'IBM Plex Mono', textTransform: 'uppercase', letterSpacing: '0.15em' }}>PDF</span>
                     </div>
                   </div>
-                  <button
-                    onClick={() => handleDownload(report)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-bosque bg-crema hover:bg-hueso/40 border border-hueso/50 transition-colors group-hover:bg-bosque group-hover:text-crema"
-                  >
-                    <Download size={15} />
-                    <span className="hidden sm:inline">Descargar</span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => handleView(report)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-piedra hover:text-bosque bg-white border border-hueso/50 hover:border-hueso transition-colors"
+                      title="Ver"
+                    >
+                      <Eye size={15} />
+                      <span className="hidden sm:inline">Ver</span>
+                    </button>
+                    <button
+                      onClick={() => handleDownload(report)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-bosque bg-crema hover:bg-hueso/40 border border-hueso/50 transition-colors group-hover:bg-bosque group-hover:text-crema"
+                      title="Descargar"
+                    >
+                      <Download size={15} />
+                      <span className="hidden sm:inline">Descargar</span>
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

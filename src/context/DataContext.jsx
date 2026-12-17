@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
-import { fetchCuentas, fetchPosiciones, fetchHistorial, fetchTiposCambio } from '../lib/sheets'
+import { fetchCuentas, fetchPosiciones, fetchHistorial, fetchTiposCambio, fetchReportes } from '../lib/sheets'
 import { mockPositions, mockHistory, mockRequests, mockReports, CURRENT_USER } from '../lib/mockData'
 
 const DataContext = createContext()
@@ -9,8 +9,8 @@ export function DataProvider({ children }) {
   const [allPositions, setAllPositions] = useState([])
   const [allHistory, setAllHistory] = useState([])
   const [selectedCuenta, setSelectedCuenta] = useState(null)
+  const [allReports, setAllReports] = useState([])
   const [requests] = useState(mockRequests)
-  const [reports] = useState(mockReports)
   const [tiposCambio, setTiposCambio] = useState({ usd_mep: 0, usd_cable: 0 })
   const [loading, setLoading] = useState(true)
   const [dataSource, setDataSource] = useState('mock')
@@ -19,11 +19,12 @@ export function DataProvider({ children }) {
     async function loadData() {
       setLoading(true)
       try {
-        const [cuentas, posiciones, historial, rates] = await Promise.all([
+        const [cuentas, posiciones, historial, rates, reportes] = await Promise.all([
           fetchCuentas(),
           fetchPosiciones(),
           fetchHistorial(),
           fetchTiposCambio(),
+          fetchReportes(),
         ])
 
         if (rates.usd_mep > 0 || rates.usd_cable > 0) {
@@ -47,6 +48,7 @@ export function DataProvider({ children }) {
         setAllCuentas(cuentasFromPositions)
         setAllPositions(posiciones)
         setAllHistory(historial)
+        setAllReports(reportes)
 
         if (cuentasFromPositions.length > 0) {
           setSelectedCuenta(cuentasFromPositions[0])
@@ -84,6 +86,10 @@ export function DataProvider({ children }) {
   const history = selectedCuenta
     ? allHistory.filter(h => h.comitente_number === selectedCuenta.comitente_number)
     : dataSource === 'mock' ? mockHistory : []
+
+  const reports = selectedCuenta
+    ? allReports.filter(r => r.comitente_number === selectedCuenta.comitente_number)
+    : dataSource === 'mock' ? mockReports : []
 
   return (
     <DataContext.Provider value={{
