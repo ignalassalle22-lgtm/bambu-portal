@@ -3,6 +3,7 @@ import { Send, Plus, Clock, MessageCircle } from 'lucide-react'
 import StatusBadge from '../components/StatusBadge'
 import { useData } from '../context/DataContext'
 import { formatCurrency, formatDateShort } from '../lib/utils'
+import { sendSolicitudEmail } from '../lib/email'
 
 const TIPOS = [
   { value: 'retiro', label: 'Retiro de fondos', desc: 'Solicitar un retiro parcial o total' },
@@ -22,8 +23,11 @@ export default function Solicitudes() {
   })
   const [submitted, setSubmitted] = useState(false)
 
-  const handleSubmit = (e) => {
+  const [sending, setSending] = useState(false)
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    setSending(true)
     const newReq = {
       id: `r-${Date.now()}`,
       comitente_number: user.comitente_number,
@@ -36,7 +40,12 @@ export default function Solicitudes() {
       created_at: new Date().toISOString(),
     }
     setRequests([newReq, ...requests])
+
+    // Enviar email de notificacion
+    await sendSolicitudEmail(newReq, user.full_name)
+
     setForm({ tipo: 'retiro', monto: '', moneda: 'ARS', descripcion: '' })
+    setSending(false)
     setSubmitted(true)
     setTimeout(() => {
       setSubmitted(false)
@@ -181,10 +190,11 @@ export default function Solicitudes() {
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-bosque text-crema px-4 py-2 rounded-lg text-sm font-medium hover:bg-bosque-700 transition-colors"
+                  disabled={sending}
+                  className="inline-flex items-center gap-2 bg-bosque text-crema px-4 py-2 rounded-lg text-sm font-medium hover:bg-bosque-700 transition-colors disabled:opacity-60"
                 >
                   <Send size={14} />
-                  Enviar solicitud
+                  {sending ? 'Enviando...' : 'Enviar solicitud'}
                 </button>
               </div>
             </form>

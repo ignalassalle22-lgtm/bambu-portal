@@ -45,10 +45,14 @@ export default function Dashboard() {
     return ((last - first) / first) * 100
   }, [last7])
 
-  const chartData = last30.map(h => ({
-    fecha: h.fecha.slice(5),
-    usd: h.valor_total_usd,
-  }))
+  const chartData = last30.map(h => {
+    // fecha viene como "YYYY-MM-DD", convertir a "DD/MM"
+    const parts = h.fecha.split('-')
+    return {
+      fecha: parts.length === 3 ? `${parts[2]}/${parts[1]}` : h.fecha.slice(5),
+      usd: h.valor_total_usd,
+    }
+  })
 
   const latestReport = reports[0]
 
@@ -160,7 +164,7 @@ export default function Dashboard() {
           <div className="space-y-2">
             <Link
               to="/solicitudes"
-              className="flex items-center gap-3 p-3 rounded-xl bg-crema hover:bg-hueso/30 transition-colors group"
+              className="flex items-center gap-3 p-3 rounded-xl bg-white hover:bg-hueso/20 transition-colors group"
             >
               <div className="w-9 h-9 rounded-lg bg-salvia/15 flex items-center justify-center shrink-0">
                 <Send size={16} className="text-salvia-600" />
@@ -174,7 +178,7 @@ export default function Dashboard() {
             {latestReport && (
               <Link
                 to="/reportes"
-                className="flex items-center gap-3 p-3 rounded-xl bg-crema hover:bg-hueso/30 transition-colors group"
+                className="flex items-center gap-3 p-3 rounded-xl bg-white hover:bg-hueso/20 transition-colors group"
               >
                 <div className="w-9 h-9 rounded-lg bg-bosque/10 flex items-center justify-center shrink-0">
                   <FileText size={16} className="text-bosque" />
@@ -202,7 +206,7 @@ export default function Dashboard() {
           </div>
           <div className="space-y-2">
             {requests.slice(0, 3).map((req) => (
-              <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-crema">
+              <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white">
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-tinta capitalize">{req.tipo}</p>
                   <p className="text-xs text-piedra truncate">{req.descripcion}</p>
