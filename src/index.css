@@ -77,6 +77,24 @@ body {
 
 #root {
   min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Reset inputs y botones para que no se salgan */
+input, textarea, select, button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  max-width: 100%;
+}
+
+/* Tablas que no rompan layout */
+table {
+  table-layout: fixed;
+}
+table td, table th {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Scrollbar sutil */
