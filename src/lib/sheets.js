@@ -54,12 +54,14 @@ function detectTipoCocos(instrumento) {
 }
 
 // Mapear tipo de activo desde la columna de Balanz
-function detectTipoBalanz(tipoActivo) {
+function detectTipoBalanz(tipoActivo, instrumento) {
   const lower = (tipoActivo || '').toLowerCase()
+  const instrLower = (instrumento || '').toLowerCase()
   if (lower.includes('cedear')) return 'cedear'
   if (lower.includes('fondos') || lower.includes('fci')) return 'fci'
   if (lower.includes('obligacion')) return 'bono'
   if (lower.includes('acciones')) return 'accion'
+  if (instrLower.includes('dolar') || instrLower.includes('dólar') || instrLower.includes('peso')) return 'moneda'
   return 'otro'
 }
 
@@ -143,7 +145,7 @@ export async function fetchPosiciones() {
           precio_actual: toNumber(row[precioKey] || ''),
           valor_actual: toNumber(row[valuacionKey] || ''),
           moneda: 'USD',
-          tipo: detectTipoBalanz(row[tipoKey] || ''),
+          tipo: detectTipoBalanz(row[tipoKey] || '', row.instrumento || ''),
           plataforma: 'balanz',
           fecha_actualizacion: new Date().toISOString().split('T')[0],
         }

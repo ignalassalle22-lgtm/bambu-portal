@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { Filter } from 'lucide-react'
+import { Filter, Wallet } from 'lucide-react'
 import { useData } from '../context/DataContext'
 import { formatCurrency, formatNumber, formatPercent, formatDateShort } from '../lib/utils'
 
@@ -10,17 +10,36 @@ const MONEDAS_VIEW = [
   { key: 'USD_CABLE', label: 'USD Cable' },
 ]
 
+function getLiquidezCategory(pos) {
+  const instr = (pos.instrumento || '').toLowerCase()
+  const ticker = (pos.ticker || '').toLowerCase()
+  if (instr.includes('c.v.') || instr.includes('cv 7000') || instr.includes('cv7000') || ticker.includes('cv7000')) {
+    return 'cv7000'
+  }
+  if (instr.startsWith('peso') || ticker === '$') {
+    return 'ars'
+  }
+  return 'usd_mep'
+}
+
 export default function Cartera() {
   const { positions, tiposCambio } = useData()
   const [filterTipo, setFilterTipo] = useState('todos')
   const [viewMoneda, setViewMoneda] = useState('ARS')
 
+  // Separar moneda de inversiones
+  const monedaPositions = useMemo(() =>
+    positions.filter(p => p.tipo === 'moneda'), [positions])
+
+  const investmentPositions = useMemo(() =>
+    positions.filter(p => p.tipo !== 'moneda'), [positions])
+
   const filtered = useMemo(() => {
-    return positions.filter(p => {
+    return investmentPositions.filter(p => {
       if (filterTipo !== 'todos' && p.tipo !== filterTipo) return false
       return true
     })
-  }, [positions, filterTipo])
+  }, [investmentPositions, filterTipo])
 
   // Todas las posiciones vienen en USD, convertir segun vista
   function convertir(valorUsd) {
@@ -36,16 +55,30 @@ export default function Cartera() {
 
   const displayCurrency = viewMoneda === 'ARS' ? 'ARS' : 'USD'
 
-  const total = useMemo(() => {
+  // Total de inversiones (sin moneda)
+  const totalInversiones = useMemo(() => {
     return filtered.reduce((s, p) => s + convertir(p.valor_actual), 0)
   }, [filtered, viewMoneda, tiposCambio])
+
+  // Liquidez agrupada
+  const liquidez = useMemo(() => {
+    const groups = { usd_mep: 0, cv7000: 0, ars: 0 }
+    monedaPositions.forEach(p => {
+      const cat = getLiquidezCategory(p)
+      groups[cat] += convertir(p.valor_actual)
+    })
+    groups.total = groups.usd_mep + groups.cv7000 + groups.ars
+    return groups
+  }, [monedaPositions, viewMoneda, tiposCambio])
+
+  const totalCartera = totalInversiones + liquidez.total
 
   const fechaActualizacion = positions[0]?.fecha_actualizacion
 
   return (
     <div>
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4" style={{ marginBottom: 32 }}>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4" style={{ marginBottom: 24 }}>
         <div>
           <h1 style={{ fontSize: 28, fontWeight: 600, color: '#1F3A2B', letterSpacing: '-0.02em' }}>Cartera</h1>
           <p style={{ color: '#8A8478', fontSize: 14, marginTop: 4 }}>
@@ -54,13 +87,63 @@ export default function Cartera() {
         </div>
         <div className="bg-white/60 rounded-xl px-4 py-2 border border-hueso/50">
           <span style={{ color: '#8A8478', fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', display: 'block', fontFamily: 'IBM Plex Mono' }}>
-            Total {MONEDAS_VIEW.find(m => m.key === viewMoneda)?.label}
+            Total cartera {MONEDAS_VIEW.find(m => m.key === viewMoneda)?.label}
           </span>
           <span className="text-tinta font-semibold text-sm font-mono">
-            {formatCurrency(total, displayCurrency)}
+            {formatCurrency(totalCartera, displayCurrency)}
           </span>
         </div>
       </div>
+
+      {/* Liquidez card */}
+      {monedaPositions.length > 0 && (
+        <div className="bg-white rounded-xl border border-hueso/50 overflow-hidden" style={{ marginBottom: 24 }}>
+          <div className="flex items-center gap-2 px-4 py-2.5" style={{ borderBottom: '1px solid rgba(215,205,182,0.3)' }}>
+            <Wallet size={15} style={{ color: '#1F3A2B' }} />
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#1F3A2B' }}>Liquidez</span>
+            <span className="ml-auto font-mono font-semibold text-tinta" style={{ fontSize: 13 }}>
+              {formatCurrency(liquidez.total, displayCurrency)}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-hueso/30">
+            {liquidez.usd_mep > 0 && (
+              <div className="px-4 py-3">
+                <span style={{ fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', display: 'block' }}>
+                  USD MEP
+                </span>
+                <span className="font-mono font-medium text-tinta" style={{ fontSize: 14 }}>
+                  {formatCurrency(liquidez.usd_mep, displayCurrency)}
+                </span>
+              </div>
+            )}
+            {liquidez.cv7000 > 0 && (
+              <div className="px-4 py-3">
+                <span style={{ fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', display: 'block' }}>
+                  USD CV 7000
+                </span>
+                <span className="font-mono font-medium text-tinta" style={{ fontSize: 14 }}>
+                  {formatCurrency(liquidez.cv7000, displayCurrency)}
+                </span>
+              </div>
+            )}
+            {liquidez.ars > 0 && (
+              <div className="px-4 py-3">
+                <span style={{ fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8A8478', fontFamily: 'IBM Plex Mono', display: 'block' }}>
+                  ARS Liquidos
+                </span>
+                <span className="font-mono font-medium text-tinta" style={{ fontSize: 14 }}>
+                  {formatCurrency(liquidez.ars, displayCurrency)}
+                </span>
+              </div>
+            )}
+            {liquidez.usd_mep === 0 && liquidez.cv7000 === 0 && liquidez.ars === 0 && (
+              <div className="px-4 py-3 col-span-3">
+                <span style={{ fontSize: 13, color: '#8A8478' }}>Sin liquidez disponible</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: 32 }}>
