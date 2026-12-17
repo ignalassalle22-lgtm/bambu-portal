@@ -3,7 +3,7 @@ import { Filter } from 'lucide-react'
 import { useData } from '../context/DataContext'
 import { formatCurrency, formatNumber, formatPercent, formatDateShort } from '../lib/utils'
 
-const TIPOS = ['todos', 'accion', 'bono', 'cedear', 'fci', 'caucion']
+const TIPOS = ['todos', 'cedear', 'accion', 'bono', 'fci', 'otro']
 const MONEDAS_VIEW = [
   { key: 'ARS', label: 'ARS' },
   { key: 'USD_MEP', label: 'USD MEP' },
@@ -22,27 +22,22 @@ export default function Cartera() {
     })
   }, [positions, filterTipo])
 
-  // Convertir valor a la moneda de visualizacion
-  function convertir(valor, monedaOrigen) {
-    if (viewMoneda === 'ARS') {
-      if (monedaOrigen === 'USD') return valor * (tiposCambio.usd_mep || 1)
-      return valor
-    }
-    if (viewMoneda === 'USD_MEP') {
-      if (monedaOrigen === 'ARS') return tiposCambio.usd_mep > 0 ? valor / tiposCambio.usd_mep : valor
-      return valor
-    }
+  // Todas las posiciones vienen en USD, convertir segun vista
+  function convertir(valorUsd) {
+    if (viewMoneda === 'ARS') return valorUsd * (tiposCambio.usd_mep || 1)
+    if (viewMoneda === 'USD_MEP') return valorUsd
     if (viewMoneda === 'USD_CABLE') {
-      if (monedaOrigen === 'ARS') return tiposCambio.usd_cable > 0 ? valor / tiposCambio.usd_cable : valor
-      return valor
+      return tiposCambio.usd_cable > 0 && tiposCambio.usd_mep > 0
+        ? valorUsd * tiposCambio.usd_mep / tiposCambio.usd_cable
+        : valorUsd
     }
-    return valor
+    return valorUsd
   }
 
   const displayCurrency = viewMoneda === 'ARS' ? 'ARS' : 'USD'
 
   const total = useMemo(() => {
-    return filtered.reduce((s, p) => s + convertir(p.valor_actual, p.moneda), 0)
+    return filtered.reduce((s, p) => s + convertir(p.valor_actual), 0)
   }, [filtered, viewMoneda, tiposCambio])
 
   const fechaActualizacion = positions[0]?.fecha_actualizacion
@@ -81,7 +76,7 @@ export default function Cartera() {
                   : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
               }`}
             >
-              {t === 'todos' ? 'Todos' : t === 'fci' ? 'FCI' : t}
+              {t === 'todos' ? 'Todos' : t === 'fci' ? 'FCI' : t === 'otro' ? 'Otros' : t}
             </button>
           ))}
         </div>
@@ -121,7 +116,7 @@ export default function Cartera() {
               const variacion = pos.precio_compra
                 ? ((pos.precio_actual - pos.precio_compra) / pos.precio_compra) * 100
                 : null
-              const valorConvertido = convertir(pos.valor_actual, pos.moneda)
+              const valorConvertido = convertir(pos.valor_actual)
               return (
                 <tr
                   key={pos.id}

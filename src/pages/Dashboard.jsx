@@ -12,22 +12,19 @@ import { formatCurrency, formatDateShort } from '../lib/utils'
 export default function Dashboard() {
   const { user, positions, history, requests, reports, tiposCambio } = useData()
 
-  const totalARS = useMemo(
-    () => positions.filter(p => p.moneda === 'ARS').reduce((s, p) => s + p.valor_actual, 0),
-    [positions]
-  )
+  // Todas las posiciones vienen en USD
   const totalUSD = useMemo(
-    () => positions.filter(p => p.moneda === 'USD').reduce((s, p) => s + p.valor_actual, 0),
+    () => positions.reduce((s, p) => s + p.valor_actual, 0),
     [positions]
   )
 
-  // Valuaciones totales en cada moneda
-  const valuaciones = useMemo(() => {
-    const ars = totalARS + (tiposCambio.usd_mep > 0 ? totalUSD * tiposCambio.usd_mep : 0)
-    const usdMep = tiposCambio.usd_mep > 0 ? totalARS / tiposCambio.usd_mep + totalUSD : totalUSD
-    const usdCable = tiposCambio.usd_cable > 0 ? totalARS / tiposCambio.usd_cable + totalUSD : totalUSD
-    return { ars, usdMep, usdCable }
-  }, [totalARS, totalUSD, tiposCambio])
+  const valuaciones = useMemo(() => ({
+    ars: totalUSD * (tiposCambio.usd_mep || 1),
+    usdMep: totalUSD,
+    usdCable: tiposCambio.usd_cable > 0 && tiposCambio.usd_mep > 0
+      ? totalUSD * tiposCambio.usd_mep / tiposCambio.usd_cable
+      : totalUSD,
+  }), [totalUSD, tiposCambio])
 
   const last30 = useMemo(() => history.slice(-30), [history])
   const rendimiento30d = useMemo(() => {
