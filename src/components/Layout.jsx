@@ -27,7 +27,7 @@ function SidebarLink({ to, icon: Icon, label, collapsed, onClick }) {
       onClick={onClick}
       className={({ isActive }) =>
         `flex items-center gap-3 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap ${
-          collapsed ? 'px-3 py-3 justify-center' : 'px-4 py-3'
+          collapsed ? 'px-3 py-3.5 justify-center' : 'px-4 py-3.5'
         } ${
           isActive
             ? 'bg-salvia/30 text-crema'
@@ -74,9 +74,12 @@ export default function Layout() {
         style={{ width: collapsed ? SIDEBAR_COLLAPSED : SIDEBAR_EXPANDED }}
       >
         {/* Logo */}
-        <div className={`shrink-0 transition-all duration-300 ${collapsed ? 'px-3 py-7' : 'px-6 py-7 pb-3'}`}>
+        <div className={`shrink-0 transition-all duration-300 ${collapsed ? 'px-2 py-6' : 'px-6 py-7 pb-3'}`}>
           {collapsed ? (
-            <p className="font-serif italic text-crema text-2xl text-center leading-none">B</p>
+            <div className="text-center">
+              <p className="font-serif italic text-crema text-2xl leading-none">B</p>
+              <p className="text-crema/40 text-[6px] tracking-[0.15em] uppercase font-mono mt-1 leading-none">Inv.</p>
+            </div>
           ) : (
             <>
               <h1 className="font-serif italic text-crema text-3xl tracking-tight leading-none">
@@ -105,9 +108,9 @@ export default function Layout() {
         )}
 
         {/* Nav links */}
-        <nav className={`flex-1 space-y-2 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-2 pt-4' : 'px-3 pt-2'}`}>
+        <nav className={`flex-1 flex flex-col justify-center space-y-3 overflow-y-auto overflow-x-hidden ${collapsed ? 'px-2' : 'px-3'}`}>
           {!collapsed && (
-            <p className="px-4 pt-2 pb-2 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
+            <p className="px-4 pb-1 text-[10px] tracking-[0.22em] uppercase text-crema/40 font-mono">
               Mi cuenta
             </p>
           )}
@@ -184,7 +187,7 @@ export default function Layout() {
           <div className="w-8" />
         </header>
 
-        <div className="p-5 lg:p-8 xl:p-10 max-w-6xl">
+        <div className="p-5 lg:p-8 xl:p-10 max-w-5xl">
           <Outlet />
         </div>
       </main>

@@ -5,16 +5,16 @@ export default function StatCard({ label, value, change, subtitle, icon: Icon })
   const isNeutral = change === 0 || change == null
 
   return (
-    <div className="bg-white/60 rounded-2xl p-4 border border-hueso/50 overflow-hidden">
-      <div className="flex items-start justify-between mb-2">
-        <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-piedra font-mono leading-tight">
+    <div className="bg-white/60 rounded-2xl p-4 sm:p-5 border border-hueso/50">
+      <div className="flex items-start justify-between mb-3">
+        <span className="text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-piedra font-mono leading-tight">
           {label}
         </span>
         {Icon && (
-          <Icon size={16} className="text-piedra shrink-0" strokeWidth={1.5} />
+          <Icon size={16} className="text-piedra/60 shrink-0 ml-2" strokeWidth={1.5} />
         )}
       </div>
-      <p className="text-lg sm:text-xl font-semibold font-mono text-tinta tracking-tight truncate">
+      <p className="text-base sm:text-lg font-semibold font-mono text-tinta tracking-tight truncate">
         {value}
       </p>
       {change != null && (

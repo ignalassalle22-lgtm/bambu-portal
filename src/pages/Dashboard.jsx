@@ -55,7 +55,7 @@ export default function Dashboard() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 mb-6">
         <StatCard
           label="Cartera ARS"
           value={formatCurrency(totalARS, 'ARS')}
@@ -96,7 +96,7 @@ export default function Dashboard() {
             Detalle <ArrowRight size={14} />
           </Link>
         </div>
-        <div className="-ml-2">
+        <div className="-ml-2 -mr-2">
           <ResponsiveContainer width="100%" height={220}>
             <AreaChart data={chartData}>
               <defs>

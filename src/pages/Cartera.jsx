@@ -56,7 +56,7 @@ export default function Cartera() {
             <button
               key={t}
               onClick={() => setFilterTipo(t)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors capitalize ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors capitalize ${
                 filterTipo === t
                   ? 'bg-bosque text-crema'
                   : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
@@ -72,7 +72,7 @@ export default function Cartera() {
             <button
               key={m}
               onClick={() => setFilterMoneda(m)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 filterMoneda === m
                   ? 'bg-bosque text-crema'
                   : 'bg-white/60 text-piedra hover:bg-hueso/40 border border-hueso/50'
